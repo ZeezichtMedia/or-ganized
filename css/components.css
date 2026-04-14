@@ -1,0 +1,701 @@
+/* ─────────────────────────────────────────────
+   components.css — TOC, tables, cards, canvas, etc.
+   ───────────────────────────────────────────── */
+
+/* ── TOC ────────────────────────────────── */
+.toc-list {
+  list-style: none;
+  counter-reset: toc;
+}
+
+.toc-list li {
+  counter-increment: toc;
+  border-bottom: 1px solid var(--warm-grey);
+}
+
+.toc-list li a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0.25rem;
+  text-decoration: none;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: padding-left 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+}
+
+.toc-list li a:hover {
+  padding-left: 1rem;
+  color: var(--indigo);
+}
+
+.toc-list li a::after {
+  content: '';
+  margin-left: auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B5B0A8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.toc-list li a:hover::after {
+  opacity: 1;
+}
+
+.toc-list li a::before {
+  content: counter(toc, decimal-leading-zero);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+  width: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* Compactere variant voor lange TOC */
+.toc-list--compact li a {
+  padding: 0.45rem 0.25rem;
+  font-size: 0.88rem;
+}
+
+.toc-list--compact li {
+  border-bottom: 1px solid var(--warm-grey);
+}
+
+/* Hover-arrow uitschakelen op compact variant
+   zodat page-num daadwerkelijk rechts uitlijnt */
+.toc-list--compact li a::after {
+  display: none !important;
+}
+
+.toc-page-num {
+  margin-left: auto;
+  padding-left: 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-family: 'Space Grotesk', sans-serif;
+  flex-shrink: 0;
+}
+
+.toc-list--compact li a:hover .toc-page-num {
+  color: var(--indigo);
+}
+
+/* Sub-beschrijving onder een TOC-item */
+.toc-desc {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  font-family: 'Inter', sans-serif;
+  font-style: italic;
+  padding: 0 0.25rem 0.45rem 2.5rem;
+  margin: -0.4rem 0 0 0;
+  line-height: 1.4;
+}
+
+/* Subtiele scheider tussen hoofdcontent en supplement */
+.toc-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0 0.25rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.toc-divider::before,
+.toc-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--warm-grey);
+}
+
+/* Supplement-lijst: zelfde stijl als hoofdcontent, maar dash i.p.v. nummer */
+.toc-list--unnumbered {
+  list-style: none;
+  counter-reset: none;
+}
+
+.toc-list--unnumbered li {
+  counter-increment: none;
+}
+
+.toc-list--unnumbered li a::before {
+  content: '';
+  display: inline-block;
+  width: 1rem;
+  height: 1px;
+  background: var(--indigo);
+  flex-shrink: 0;
+  align-self: center;
+  margin-right: 0.5rem;
+}
+
+.toc-list--unnumbered li a {
+  padding-left: 0;
+}
+
+/* ── Highlight Box ─────────────────────── */
+.highlight-box {
+  background: white;
+  border: 1px solid var(--warm-grey);
+  border-left: 3px solid var(--indigo);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+
+.highlight-box p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.highlight-box strong { color: var(--text); }
+
+/* ── Tables ─────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.8rem;
+}
+
+thead th {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 2px solid var(--dark);
+}
+
+tbody td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--warm-grey);
+  vertical-align: top;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+.financial-table thead th {
+  background: var(--dark);
+  color: var(--cream);
+  padding: 0.65rem 0.75rem;
+}
+
+.financial-table thead th:first-child { border-radius: 0.4rem 0 0 0; }
+.financial-table thead th:last-child { border-radius: 0 0.4rem 0 0; }
+
+.financial-table tbody tr:nth-child(even) {
+  background: rgba(45,63,224,0.02);
+}
+
+.financial-table .total-row td {
+  font-weight: 700;
+  border-top: 2px solid var(--dark);
+  border-bottom: none;
+}
+
+.financial-table .result-row td {
+  font-weight: 700;
+  color: var(--indigo);
+  font-family: 'Space Grotesk', sans-serif;
+  border-top: 2px solid var(--indigo);
+}
+
+/* ── Problem Numbers ───────────────────── */
+.problem-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem; height: 1.6rem;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* ── Channel Cards ──────────────────────── */
+.channel-card {
+  background: white;
+  border: 1px solid var(--warm-grey);
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.channel-card h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.channel-card p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.channel-badge {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--indigo);
+  background: rgba(45,63,224,0.08);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+/* ── Stream Cards ──────────────────────── */
+.stream-card {
+  background: white;
+  border: 1px solid var(--warm-grey);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.stream-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--indigo);
+}
+
+.stream-card h4 {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  padding-left: 0.5rem;
+}
+
+.stream-card p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0;
+  padding-left: 0.5rem;
+}
+
+/* ── Metric Cards ──────────────────────── */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.metric-card {
+  background: white;
+  border: 1px solid var(--warm-grey);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.metric-card .metric-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--indigo);
+  margin-bottom: 0.15rem;
+}
+
+.metric-card .metric-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.metric-card .metric-desc {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ── Lean Canvas ───────────────────────── */
+.lean-canvas {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border: 2px solid var(--dark);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  font-size: 0.82rem;
+}
+
+.canvas-cell {
+  padding: 1.1rem 1.1rem 1.25rem;
+  border-right: 1px solid var(--warm-grey);
+  border-bottom: 1px solid var(--warm-grey);
+  min-height: 140px;
+}
+
+.canvas-cell:nth-child(3n) { border-right: none; }
+
+.canvas-header {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--indigo);
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--warm-grey);
+}
+
+.canvas-cell ul { list-style: none; padding: 0; }
+
+.canvas-cell li {
+  padding: 0.22rem 0;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.canvas-cell li::before {
+  content: '';
+  display: inline-block;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--indigo);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.canvas-bottom {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.canvas-bottom .canvas-cell {
+  border-bottom: none;
+  min-height: 130px;
+}
+.canvas-bottom .canvas-cell:last-child {
+  border-right: none;
+  border-left: 1px solid var(--warm-grey);
+}
+
+/* Speciale styling voor de UVP cell */
+.canvas-cell--uvp {
+  background: rgba(45, 63, 224, 0.04);
+}
+
+.canvas-cell--uvp .canvas-uvp-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 0 0.85rem;
+}
+
+.canvas-cell--uvp .canvas-uvp-merkzin {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--dark);
+  letter-spacing: -0.02em;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--warm-grey);
+}
+
+.canvas-cell--uvp .canvas-uvp-merkzin .dot {
+  color: var(--indigo);
+}
+
+/* ── UVP Statement (afsluitende merkzin, prominent) ── */
+.uvp-banner {
+  text-align: center;
+  margin: 2rem 0 0.5rem;
+  padding: 1.5rem 0 0.5rem;
+  position: relative;
+}
+
+.uvp-banner::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: var(--indigo);
+  margin: 0 auto 1.25rem;
+}
+
+.uvp-banner .uvp-banner-eyebrow {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--text-secondary);
+  margin-bottom: 0.85rem;
+}
+
+.uvp-banner p {
+  color: var(--dark);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.uvp-banner .uvp-banner-accent {
+  color: var(--indigo);
+}
+
+/* ── UVP Quote (de lange Resultaat-formule, primair) ─ */
+.uvp-quote {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.25rem 3rem;
+  margin: 0.75rem 0 1rem;
+  border-left: 4px solid var(--indigo);
+  background: rgba(45, 63, 224, 0.04);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.uvp-quote::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.25rem;
+  left: 0.75rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: var(--indigo);
+  opacity: 0.28;
+  line-height: 1;
+}
+
+.uvp-quote p {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--dark);
+}
+
+.uvp-quote-label {
+  display: block;
+  margin-top: 0.85rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--text-secondary);
+}
+
+/* ── Ref List (APA hanging indent) ──────── */
+.ref-list { list-style: none; padding: 0; }
+
+.ref-list li {
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  text-indent: -1.5rem;
+  border-bottom: 1px solid var(--warm-grey);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.ref-list li:last-child { border-bottom: none; }
+
+.ref-list a {
+  color: var(--indigo);
+  text-decoration: none;
+  font-size: 0.68rem;
+  word-break: break-all;
+}
+
+.ref-list a:hover {
+  text-decoration: underline;
+}
+
+/* ─────────────────────────────────────────────
+   FANCY VISUALS — figures, charts, diagrams
+   ───────────────────────────────────────────── */
+
+/* ── Generic SVG figure container ──────── */
+.svg-figure {
+  width: 100%;
+  margin: 1rem 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.svg-figure svg {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  display: block;
+}
+
+.svg-caption {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  text-align: center;
+  margin-top: 0.4rem;
+  line-height: 1.4;
+}
+
+/* ── Team grid (3 cards) ───────────────── */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.team-card {
+  background: white;
+  border: 1px solid var(--warm-grey);
+  border-radius: 0.6rem;
+  padding: 1rem 1rem 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--indigo);
+}
+
+.team-card .team-role {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--indigo);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.team-card .team-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.team-card .team-focus {
+  font-size: 0.7rem;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.team-card .team-desc {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.team-card .team-skills {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--warm-grey);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.team-card .team-skill {
+  font-size: 0.55rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  background: var(--cream-dark);
+  padding: 0.15rem 0.45rem;
+  border-radius: 1rem;
+}
+
+/* ── Service icons ────────────────────── */
+.service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: rgba(45, 63, 224, 0.08);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.service-icon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke: var(--indigo);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Bijlagen Table ─────────────────────── */
+.bijlagen-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--warm-grey);
+}
+
+.bijlagen-table thead th {
+  background: var(--dark);
+  color: var(--cream);
+  border-bottom: none;
+}
+
+.bijlagen-table tbody td { background: white; }
+.bijlagen-table tbody tr:nth-child(even) td { background: var(--cream); }
