@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Review Rapport — ORganized Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link rel="stylesheet" href="css/base.css">
@@ -27,18 +30,22 @@
       border-radius: 2rem;
       white-space: nowrap;
     }
+
     .severity-badge--critical {
       background: rgba(220, 38, 38, 0.1);
       color: #DC2626;
     }
+
     .severity-badge--high {
       background: rgba(234, 88, 12, 0.1);
       color: #EA580C;
     }
+
     .severity-badge--medium {
       background: rgba(202, 138, 4, 0.1);
       color: #CA8A04;
     }
+
     .severity-badge--low {
       background: rgba(22, 163, 74, 0.1);
       color: #16A34A;
@@ -53,16 +60,31 @@
       position: relative;
       overflow: hidden;
     }
+
     .finding-card::before {
       content: '';
       position: absolute;
-      top: 0; left: 0;
-      width: 3px; height: 100%;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
     }
-    .finding-card--critical::before { background: #DC2626; }
-    .finding-card--high::before { background: #EA580C; }
-    .finding-card--medium::before { background: #CA8A04; }
-    .finding-card--low::before { background: #16A34A; }
+
+    .finding-card--critical::before {
+      background: #DC2626;
+    }
+
+    .finding-card--high::before {
+      background: #EA580C;
+    }
+
+    .finding-card--medium::before {
+      background: #CA8A04;
+    }
+
+    .finding-card--low::before {
+      background: #16A34A;
+    }
 
     .finding-card h4 {
       font-size: 0.88rem;
@@ -72,25 +94,31 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .finding-card p, .finding-card ul {
+
+    .finding-card p,
+    .finding-card ul {
       font-size: 0.78rem;
       color: var(--text-secondary);
       margin: 0;
       padding-left: 0.5rem;
     }
+
     .finding-card ul {
       list-style: none;
       padding-left: 0.5rem;
       margin-top: 0.3rem;
     }
+
     .finding-card li {
       padding: 0.15rem 0;
       line-height: 1.45;
     }
+
     .finding-card li::before {
       content: '';
       display: inline-block;
-      width: 4px; height: 4px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
       background: var(--muted);
       margin-right: 0.5rem;
@@ -104,11 +132,13 @@
       align-items: start;
       margin-bottom: 0.75rem;
     }
+
     .roadmap-num {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 2.8rem; height: 2.8rem;
+      width: 2.8rem;
+      height: 2.8rem;
       border-radius: 50%;
       background: var(--indigo);
       color: white;
@@ -117,15 +147,18 @@
       font-size: 1rem;
       flex-shrink: 0;
     }
+
     .roadmap-content h4 {
       font-size: 0.88rem;
       margin-bottom: 0.2rem;
     }
+
     .roadmap-content p {
       font-size: 0.78rem;
       color: var(--text-secondary);
       margin: 0;
     }
+
     .roadmap-hours {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.6rem;
@@ -145,11 +178,13 @@
       padding: 1.25rem 1.5rem;
       margin: 1rem 0;
     }
+
     .verdict-box h4 {
       font-size: 1.1rem;
       color: var(--indigo);
       margin-bottom: 0.5rem;
     }
+
     .verdict-box p {
       font-size: 0.82rem;
       margin-bottom: 0.3rem;
@@ -168,734 +203,1286 @@
       line-height: 1.65;
       overflow: visible !important;
     }
+
     .page::after {
       display: none !important;
     }
+
     .page--cover {
       height: 297mm !important;
     }
+
     .page p {
       font-size: 1.1rem;
       margin-bottom: 0.75rem;
     }
+
     h2.section-title {
       font-size: 2rem;
     }
+
     h3.sub-title {
       font-size: 1.25rem;
     }
+
     .section-label {
       font-size: 0.8rem;
     }
+
     .finding-card h4 {
       font-size: 1.05rem;
     }
-    .finding-card p, .finding-card ul {
+
+    .finding-card p,
+    .finding-card ul {
       font-size: 1.05rem;
     }
+
     .finding-card li {
       font-size: 1.05rem;
     }
+
     .highlight-box p {
       font-size: 1.08rem;
     }
+
     .roadmap-content h4 {
       font-size: 1.08rem;
     }
+
     .roadmap-content p {
       font-size: 1.05rem;
     }
+
     .verdict-box h4 {
       font-size: 1.15rem;
     }
+
     .verdict-box p {
       font-size: 1.08rem;
     }
+
     table {
       font-size: 1.0rem;
     }
+
     thead th {
       font-size: 0.82rem;
     }
+
     tbody td {
       font-size: 1.0rem;
     }
+
     .cover-lede {
       font-size: 1.15rem;
     }
+
     .severity-badge {
       font-size: 0.7rem;
     }
+
     .roadmap-hours {
       font-size: 0.72rem;
     }
   </style>
 </head>
+
 <body>
 
-<!-- ── Download Bar ────────────────────────── -->
-<div class="download-bar" id="downloadBar">
-  <span>Review Rapport — ORganized</span>
-  <button class="download-btn" id="downloadBtn" onclick="printPDF()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-      <polyline points="7 10 12 15 17 10"/>
-      <line x1="12" y1="15" x2="12" y2="3"/>
-    </svg>
-    Download PDF
-  </button>
-</div>
+  <!-- ── Download Bar ────────────────────────── -->
+  <div class="download-bar" id="downloadBar">
+    <span>Review Rapport — ORganized</span>
+    <button class="download-btn" id="downloadBtn" onclick="printPDF()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      Download PDF
+    </button>
+  </div>
 
-<div id="pdf-content">
+  <div id="pdf-content">
 
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 1: COVER                                  -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page page--cover">
-  <div class="cover-page">
-    <div class="blob-indigo"></div>
-    <div class="blob-violet"></div>
-    <div class="grain"></div>
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 1: COVER                                  -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page page--cover">
+      <div class="cover-page">
+        <div class="blob-indigo"></div>
+        <div class="blob-violet"></div>
+        <div class="grain"></div>
 
-    <div class="cover-top">
-      <img class="cover-logo" src="Agensea_logo.png" alt="Agensea" />
-    </div>
+        <div class="cover-top">
+          <img class="cover-logo" src="Agensea_logo.png" alt="Agensea" />
+        </div>
 
-    <div class="cover-hero">
-      <span class="cover-eyebrow">Consultancy Rapport</span>
-      <h1 class="cover-headline">
-        Platform Review<span class="dot">.</span>
-        <span class="line-2">ORganized<span class="dot">.</span></span>
-      </h1>
-      <p class="cover-lede">
-        Een onafhankelijke technische en functionele evaluatie van het SaaS-platform ORganized, gebouwd voor ondernemingsraden in Nederland. Dit rapport toetst de huidige staat van de applicatie aan de oorspronkelijke requirements, beoordeelt de MVP-gereedheid en levert een concreet stappenplan voor de weg naar lancering.
-      </p>
-    </div>
+        <div class="cover-hero">
+          <span class="cover-eyebrow">Consultancy Rapport</span>
+          <h1 class="cover-headline">
+            Platform Review<span class="dot">.</span>
+            <span class="line-2">ORganized<span class="dot">.</span></span>
+          </h1>
+          <p class="cover-lede">
+            Een onafhankelijke beoordeling van het ORganized-platform: wat staat er, wat werkt nog niet, en wat is er
+            nodig om het klaar te maken voor je eerste betalende klanten.
+          </p>
+        </div>
 
-    <div class="cover-meta-card">
-      <div class="meta-head">
-        <span class="meta-head-label">Vertrouwelijk</span>
-        <span class="meta-head-badge">Review Rapport</span>
+        <div class="cover-meta-card">
+          <div class="meta-head">
+            <span class="meta-head-label">Vertrouwelijk</span>
+            <span class="meta-head-badge">Review Rapport</span>
+          </div>
+          <dl>
+            <dt>Opdrachtgever</dt>
+            <dd>Loes Franse &mdash; Lumenus B.V.</dd>
+            <dt>Consultant</dt>
+            <dd>Jorian Wientjens &mdash; Agensea</dd>
+            <dt>Platform</dt>
+            <dd>ORganized (www.or-ganized.nl)</dd>
+            <dt>Datum</dt>
+            <dd>April 2026</dd>
+          </dl>
+        </div>
       </div>
-      <dl>
-        <dt>Opdrachtgever</dt><dd>Loes Franse &mdash; Lumenus B.V.</dd>
-        <dt>Consultant</dt><dd>Jorian Wientjens &mdash; Agensea</dd>
-        <dt>Platform</dt><dd>ORganized (www.or-ganized.nl)</dd>
-        <dt>Datum</dt><dd>April 2026</dd>
-      </dl>
+      <span class="page-num">1</span>
     </div>
-  </div>
-  <span class="page-num">1</span>
-</div>
 
 
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 2: INHOUDSOPGAVE                          -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="toc">
-  <span class="section-label">Inhoud</span>
-  <h2 class="section-title">Inhoudsopgave</h2>
-
-  <ol class="toc-list toc-list--compact">
-    <li><a href="#ch1">Management Samenvatting <span class="toc-page-num">3</span></a></li>
-    <li><a href="#ch2">Context &amp; Scope <span class="toc-page-num">4</span></a></li>
-    <li><a href="#ch3">Functionele Bevindingen <span class="toc-page-num">5</span></a></li>
-    <li><a href="#ch4">Technische Architectuur <span class="toc-page-num">9</span></a></li>
-    <li><a href="#ch5">Toetsing aan de Offerte <span class="toc-page-num">10</span></a></li>
-    <li><a href="#ch6">MVP-Beoordeling <span class="toc-page-num">11</span></a></li>
-    <li><a href="#ch6b">Strategische Afweging: Fixen of Herbouwen? <span class="toc-page-num">12</span></a></li>
-    <li><a href="#ch7">Roadmap naar Lancering <span class="toc-page-num">13</span></a></li>
-    <li><a href="#ch8">Vervolgstappen, Kostenraming &amp; Samenwerking <span class="toc-page-num">15</span></a></li>
-  </ol>
-
-  <span class="page-num">2</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 3: MANAGEMENT SAMENVATTING                -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="ch1">
-  <span class="section-label">Hoofdstuk 1</span>
-  <h2 class="section-title">Management Samenvatting</h2>
-
-  <p>ORganized is een uniek product in een markt zonder concurrentie. Er zijn 12.000 ondernemingsraden in Nederland, 85.000 OR-leden, en er bestaat geen enkele softwareoplossing die het WOR-proces digitaliseert. Het idee is sterk, de timing is goed, en de domeinkennis van Loes Franse is een serieus concurrentievoordeel.</p>
-
-  <p>De applicatie, gebouwd door FrisBEE op hun eigen WebMan CMS, is echter <strong>nog niet klaar voor betalende klanten</strong>. De kern van het product (het ping-pong proces tussen bestuurder en OR) werkt niet soepel genoeg. Drie kritieke problemen blokkeren lancering:</p>
-
-  <div class="highlight-box">
-    <p><strong>De drie showstoppers.</strong><br>(1) Tussentijds opslaan wist ingevulde data.<br>(2) De mobiele weergave is volledig onbruikbaar.<br>(3) Het workflow-model is te rigide voor de realiteit van OR-processen.</p>
-  </div>
-
-  <p>Daarnaast bevat de reglement generator structurele fouten (variabelen worden niet vervangen in de output) en kampt de instemmingsaanvraag met dezelfde problemen als de adviesaanvraag.</p>
-
-  <p>Het goede nieuws: de fundamenten staan er. De desktop-weergave oogt netjes, de authenticatie werkt, het adviesaanvraag-formulier bestaat, en de basisarchitectuur is functioneel. Met naar schatting <strong>54 tot 72 development-uren</strong> aan gerichte fixes bij FrisBEE kan het platform naar een werkbare MVP-staat gebracht worden.</p>
-
-  <div class="verdict-box">
-    <h4>Verdict</h4>
-    <p><strong>Niet live gaan in de huidige staat.</strong> Het risico is te groot dat de eerste betalende klanten (OR-voorzitters die niet tech-savvy zijn) afhaken na &eacute;&eacute;n sessie. Bij een product zonder concurrentie krijg je maar &eacute;&eacute;n kans op een eerste indruk. Investeer eerst in de vijf prio-fixes uit hoofdstuk 7, en lanceer daarna met vertrouwen.</p>
-  </div>
-
-  <span class="page-num">3</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 4: CONTEXT & SCOPE                        -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="ch2">
-  <span class="section-label">Hoofdstuk 2</span>
-  <h2 class="section-title">Context &amp; Scope</h2>
-
-  <h3 class="sub-title">Het product</h3>
-  <p>ORganized is een SaaS-applicatie die ondernemingsraden helpt om wettelijke procedures uit de Wet op de Ondernemingsraden (WOR) digitaal te doorlopen. De kernworkflow is een gestructureerd communicatieproces (&ldquo;ping-pong&rdquo;) tussen de bestuurder van een organisatie en de OR-leden, specifiek gericht op adviesaanvragen (art. 25 WOR) en instemmingsaanvragen (art. 27 WOR).</p>
-
-  <h3 class="sub-title">De ontwikkelaar</h3>
-  <p>Het platform is gebouwd door FrisBEE, een webbureau uit Vlissingen, op basis van hun eigen CMS &ldquo;WebMan&rdquo;. De oorspronkelijke offerte besloeg 216 development-uren voor het basisplatform plus 32 optionele uren voor de instemmingsmodule. De technische stack is PHP, jQuery en MySQL: een klassieke serverside architectuur zonder modern JavaScript-framework.</p>
-
-  <h3 class="sub-title">Scope van deze review</h3>
-  <p>Deze review is uitgevoerd door de applicatie daadwerkelijk te gebruiken vanuit alle beschikbare rollen (bestuurder, voorzitter, OR-lid, organisatie-admin). Er is getest op:</p>
-  <ul style="list-style: none; padding: 0; margin: 0.5rem 0;">
-    <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; Functionele workflows (adviesaanvraag, instemmingsaanvraag, reglement generator)</li>
-    <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; Technische architectuur en beperkingen</li>
-    <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; UX-kwaliteit voor niet-technische gebruikers</li>
-    <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; Mobiele bruikbaarheid</li>
-    <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; Toetsing aan de FrisBEE-offerte en het business plan</li>
-  </ul>
-
-  <h3 class="sub-title">De doelgroep: geen techneuten</h3>
-  <p>Een cruciale context bij alle bevindingen: de eindgebruikers van ORganized zijn OR-leden. Dit zijn werknemers die naast hun reguliere baan in de ondernemingsraad zitten. Ze zijn doorgaans niet tech-savvy, hebben weinig tijd, en verwachten dat software &ldquo;gewoon werkt&rdquo;. Elke frictie in de UX is een reden om terug te vallen op de oude werkwijze: Word-documenten en eindeloze e-mailketens.</p>
-
-  <span class="page-num">4</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 5: FUNCTIONELE BEVINDINGEN (deel 1)       -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="ch3">
-  <span class="section-label">Hoofdstuk 3</span>
-  <h2 class="section-title">Functionele Bevindingen</h2>
-
-  <h3 class="sub-title">De adviesaanvraag: het hart van de app</h3>
-  <p>De adviesaanvraag (art. 25 WOR) is het meest complexe en meest waardevolle onderdeel van ORganized. Het proces bestaat uit 8 stappen waarbij bestuurder en OR over en weer communiceren. In de huidige implementatie is dit gebouwd als een lang, lineair formulier dat in &eacute;&eacute;n sessie doorlopen moet worden.</p>
-
-  <div class="finding-card finding-card--critical">
-    <h4><span class="severity-badge severity-badge--critical">Kritiek</span> Concept opslaan wist ingevulde data</h4>
-    <p>Wanneer een bestuurder halverwege het 8-stappen formulier op &ldquo;Concept opslaan&rdquo; klikt zonder alle velden te hebben ingevuld, wordt de data niet opgeslagen. In plaats daarvan scrollt de pagina naar een melding dat er nog verplichte velden leeg zijn (de <code>#</code> in de URL is een ankerlink naar die melding). Omdat de validatie voor &ldquo;concept opslaan&rdquo; identiek is aan die van &ldquo;definitief versturen&rdquo;, is tussentijds bewaren onmogelijk.</p>
-    <p>Hier zitten drie problemen in:</p>
-    <ul>
-      <li><strong>Concept opslaan hoort geen volledige validatie te vereisen.</strong> Het hele punt van een concept is dat het nog niet af is. De knop zou altijd de huidige staat moeten bewaren, ongeacht lege velden</li>
-      <li><strong>De foutmelding is slecht zichtbaar.</strong> De pagina scrollt stilletjes naar een tekstregel, maar er verschijnt geen duidelijke popup of melding. Een gebruiker die dit mist, denkt dat er niets is gebeurd</li>
-      <li><strong>Er is geen &ldquo;weet je het zeker?&rdquo; beveiliging.</strong> Als een bestuurder per ongeluk de pagina sluit, op een andere link klikt, of de browser ververst, is alle ingevulde data direct weg. Er verschijnt geen waarschuwing. Bij een misklik ben je 30 minuten werk kwijt</li>
-    </ul>
-    <p><strong>Classificatie:</strong> dit is een designfout die onder de oplevergarantie valt. Een &ldquo;concept opslaan&rdquo; knop die niet kan opslaan zonder compleet formulier is per definitie niet werkend.</p>
-  </div>
-
-  <span class="page-num">5</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 5b: FUNCTIONELE BEVINDINGEN (vervolg)     -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page">
-  <span class="section-label">Hoofdstuk 3 &mdash; vervolg</span>
-  <h2 class="section-title">Functionele Bevindingen</h2>
-
-  <div class="finding-card finding-card--critical">
-    <h4><span class="severity-badge severity-badge--critical">Kritiek</span> Workflow is een waterval, geen ping-pong</h4>
-    <p>Het adviesproces is in de WOR inherent iteratief: bestuurder stuurt iets, OR reageert, bestuurder reageert op de reactie, etc. De huidige implementatie dwingt echter een strikt lineair pad af. Stappen worden pas ontgrendeld als de vorige 100% is afgerond.</p>
-    <ul>
-      <li><strong>Gevolg voor OR:</strong> Stappen tonen &ldquo;Nog niet beschikbaar&rdquo; zonder uitleg wie er aan zet is</li>
-      <li><strong>Gevolg voor bestuurder:</strong> Moet 8 stappen in &eacute;&eacute;n keer invullen, kan niet iteratief werken</li>
-      <li><strong>Noodzaak:</strong> Omvormen naar event-driven statusmodel waar stappen onafhankelijk van elkaar opgeslagen kunnen worden</li>
-    </ul>
-  </div>
-
-  <div class="finding-card finding-card--high">
-    <h4><span class="severity-badge severity-badge--high">Hoog</span> OR-leden zien niet wie er aan zet is</h4>
-    <p>Wanneer een OR-lid inlogt en een lopende adviesaanvraag opent, is niet in &eacute;&eacute;n oogopslag duidelijk of de bal bij de bestuurder, bij individuele OR-leden, of bij de voorzitter ligt. Het systeem toont alleen &ldquo;Nog niet beschikbaar&rdquo; zonder context.</p>
-  </div>
-
-  <span class="page-num">6</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 6: FUNCTIONELE BEVINDINGEN (deel 2)       -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page">
-  <span class="section-label">Hoofdstuk 3 &mdash; vervolg</span>
-  <h2 class="section-title">Functionele Bevindingen</h2>
-
-  <h3 class="sub-title">De reglement generator: structurele fouten</h3>
-  <p>De reglement generator is bedoeld om OR&rsquo;s in staat te stellen snel een OR-reglement te genereren op basis van hun bedrijfsgegevens. De module is aanwezig en benaderbaar, maar de output is onbetrouwbaar.</p>
-
-  <div class="finding-card finding-card--critical">
-    <h4><span class="severity-badge severity-badge--critical">Kritiek</span> Variabelen worden niet ge&iuml;njecteerd in PDF-output</h4>
-    <p>Bij het testen met concrete bedrijfsgegevens (bijv. bedrijfsnaam, zittingsduur) blijven placeholder-tags als <code>#ONDERNEMINGNAAM#</code> en <code>#onafgebrokenindeor#</code> onverwerkt in de gegenereerde PDF staan. Rekenlogica faalt eveneens: bij een ingevulde zittingsduur van 3 jaar toont de output &ldquo;De leden treden om de tegelijk af&rdquo;. Het getal ontbreekt.</p>
-  </div>
-
-  <div class="finding-card finding-card--medium">
-    <h4><span class="severity-badge severity-badge--medium">Medium</span> Foutieve branding in PDF-export</h4>
-    <p>De ge&euml;xporteerde PDF bevat logo&rsquo;s en watermerken van &ldquo;Recreatheek / Animatheque&rdquo; in plaats van neutrale of ORganized-branding. Dit lijkt een overgebleven template uit een ander FrisBEE-project.</p>
-  </div>
-
-  <h3 class="sub-title">De instemmingsaanvraag: aanwezig, zelfde problemen</h3>
-  <p>De instemmingsaanvraag (art. 27 WOR) was als optionele module opgenomen in de FrisBEE-offerte (32 extra uren). Na uitvoerig zoeken is de module gevonden op het bestuurder-dashboard onder de tegel &ldquo;Doe een nieuw instemmingsverzoek aan de OR&rdquo;. De 32 uren zijn dus door FrisBEE opgeleverd.</p>
-
-  <div class="highlight-box">
-    <p><strong>Functioneel kampt deze module met exact dezelfde problemen als de adviesaanvraag:</strong> de concept-opslaan bug, de rigide waterval-validatie, en de onduidelijke statusweergave. De fixes uit hoofdstuk 7 gelden dus voor beide modules tegelijk.</p>
-  </div>
-
-  <span class="page-num">7</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 8: FUNCTIONELE BEVINDINGEN (deel 3)       -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page">
-  <span class="section-label">Hoofdstuk 3 &mdash; vervolg</span>
-  <h2 class="section-title">Functionele Bevindingen</h2>
-
-  <h3 class="sub-title">Vertaalproblemen: half Engels, half Nederlands</h3>
-  <p>De interface bevat meerdere teksten die rechtstreeks uit het Engels vertaald lijken, zonder taalkundige controle. Voorbeelden uit het adviesaanvraag-overzicht:</p>
-
-  <div class="finding-card finding-card--medium">
-    <h4><span class="severity-badge severity-badge--medium">Medium</span> Slechte vertalingen in de interface</h4>
-    <ul>
-      <li><strong>&ldquo;Nee adviesaanvragen Gevonden&rdquo;</strong> moet zijn: &ldquo;Geen adviesaanvragen gevonden&rdquo; (directe vertaling van &ldquo;No advisories Found&rdquo;)</li>
-      <li><strong>&ldquo;New adviesaanvraag&rdquo;</strong> de knop om een nieuwe aanvraag te starten is half Engels</li>
-      <li><strong>&ldquo;Records per pagina&rdquo;</strong> twijfelachtig Nederlands, &ldquo;Resultaten per pagina&rdquo; is gebruikelijker</li>
-      <li><strong>&ldquo;Toon voilledig&rdquo;</strong> typo (dubbele i), moet &ldquo;Toon volledig&rdquo; zijn</li>
-    </ul>
-    <p>Voor een product van &euro;1.000/jaar dat zich richt op Nederlandse OR-leden is dit slordig. Het wekt de indruk van een onafgewerkt product en ondermijnt de professionele uitstraling die nodig is om vertrouwen te winnen.</p>
-  </div>
-
-  <h3 class="sub-title">Overige ontbrekende modules</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Module</th>
-        <th>In offerte/business plan</th>
-        <th>Aanwezig op platform</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>Convenant generator</td><td>Ja (offerte)</td><td>Niet gevonden</td></tr>
-      <tr><td>Startende OR module</td><td>Ja (business plan)</td><td>Niet gevonden</td></tr>
-      <tr><td>Profiel OR-lid / &ldquo;Ben ik geschikt?&rdquo;</td><td>Ja (business plan)</td><td>Niet gevonden</td></tr>
-      <tr><td>Checklist functionaliteit</td><td>Ja (business plan)</td><td>Niet gevonden</td></tr>
-    </tbody>
-  </table>
-
-  <span class="page-num">8</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 7: TECHNISCHE ARCHITECTUUR                -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="ch4">
-  <span class="section-label">Hoofdstuk 4</span>
-  <h2 class="section-title">Technische Architectuur</h2>
-
-  <h3 class="sub-title">Stack &amp; infrastructuur</h3>
-  <table>
-    <thead>
-      <tr><th>Onderdeel</th><th>Technologie</th><th>Beoordeling</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Backend</td><td>PHP (custom FrisBEE framework)</td><td>Functioneel, maar proprietary</td></tr>
-      <tr><td>CMS / Admin</td><td>WebMan 2026</td><td>Werkt, beperkte flexibiliteit</td></tr>
-      <tr><td>Frontend</td><td>jQuery (noConflict mode)</td><td>Gedateerd voor SaaS in 2026</td></tr>
-      <tr><td>Database</td><td>MySQL</td><td>Standaard, prima</td></tr>
-      <tr><td>Authenticatie</td><td>PHP sessions + OAuth</td><td>Functioneel</td></tr>
-      <tr><td>Hosting</td><td>Shared hosting via FrisBEE SP</td><td>Voldoende voor huidige schaal</td></tr>
-    </tbody>
-  </table>
-
-  <h3 class="sub-title">Vendor lock-in: het centrale risico</h3>
-  <p>Het platform draait op WebMan, een proprietary CMS van FrisBEE. Dit betekent dat Lumenus B.V. voor elke aanpassing, hoe klein ook, afhankelijk is van FrisBEE. Er is geen open-source codebase, geen standaard framework (Laravel, Symfony) waarmee een andere developer het zou kunnen overnemen, en geen API-laag waarmee externe systemen kunnen integreren.</p>
-
-  <div class="highlight-box">
-    <p><strong>Dit is geen acuut probleem, maar een strategisch risico.</strong> Zolang de relatie met FrisBEE goed is en de samenwerking productief, is dit werkbaar. Voor de langetermijnvisie van ORganized (AI-integratie, mobiele app, internationale uitrol) vormt dit echter een plafond.</p>
-  </div>
-
-  <h3 class="sub-title">Wat de architectuur wel goed doet</h3>
-  <p>De authenticatie met rolgebaseerde toegang werkt correct. De admin-omgeving (frontoffice) blokkeert ongeautoriseerde toegang netjes. De wachtwoord-vergeten flow functioneert. De robots.txt is goed geconfigureerd en verbergt gevoelige directories. De basisbeveiliging is op orde.</p>
-
-  <div class="finding-card finding-card--critical">
-    <h4><span class="severity-badge severity-badge--critical">Kritiek</span> Mobiele weergave is volledig onbruikbaar</h4>
-    <p>Op schermen smaller dan 768px klapt de CSS-grid van de operationele dashboards (bestuurder, voorzitter, OR-lid) volledig ineen. Kolomtitels als &ldquo;WELKOM&rdquo; worden letter voor letter verticaal weergegeven. Formulieren zijn onbedienbaar. Ironisch genoeg werkt het organisatie-admin dashboard w&eacute;l responsive. Dezelfde CSS-aanpak is dus technisch mogelijk, maar niet doorgevoerd naar de kerninterface.</p>
-  </div>
-
-  <span class="page-num">9</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 10: TOETSING AAN DE OFFERTE               -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="ch5">
-  <span class="section-label">Hoofdstuk 5</span>
-  <h2 class="section-title">Toetsing aan de Offerte</h2>
-
-  <p>FrisBEE heeft in offerte 202403.06v2 een kostenraming opgesteld van 216 basisuren plus 32 optionele uren voor de instemmingsmodule. Hieronder een toetsing van de geoffreerde functies aan wat er daadwerkelijk is opgeleverd.</p>
-
-  <table class="financial-table">
-    <thead>
-      <tr>
-        <th>Geoffreerd onderdeel</th>
-        <th>Uren</th>
-        <th>Status</th>
-        <th>Toelichting</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Adviesaanvraag (8-stappen flow)</td>
-        <td>Onderdeel van 120u PHP</td>
-        <td>Gedeeltelijk</td>
-        <td>Flow aanwezig maar concept-opslaan bug en rigide validatie</td>
-      </tr>
-      <tr>
-        <td>Rolgebaseerde dashboards</td>
-        <td>Onderdeel van 120u PHP</td>
-        <td>Gedeeltelijk</td>
-        <td>Desktop werkt, mobiel is onbruikbaar</td>
-      </tr>
-      <tr>
-        <td>E-mailnotificaties bij stappen</td>
-        <td>Onderdeel van 120u PHP</td>
-        <td>Onbekend</td>
-        <td>Geen logs of bevestigingen zichtbaar in de interface. Vraag FrisBEE naar SMTP-logs</td>
-      </tr>
-      <tr>
-        <td>Samenvatting OR-input</td>
-        <td>Onderdeel van 120u PHP</td>
-        <td>Aanwezig</td>
-        <td>Stap is aanwezig maar geblokkeerd door waterval-logica</td>
-      </tr>
-      <tr>
-        <td>Reglement generator</td>
-        <td>Onderdeel van 120u PHP</td>
-        <td>Defect</td>
-        <td>Variabelen worden niet vervangen, foutieve branding in PDF</td>
-      </tr>
-      <tr>
-        <td>Convenant generator</td>
-        <td>Onderdeel van 120u PHP</td>
-        <td>Niet gevonden</td>
-        <td>Niet beschikbaar op het platform</td>
-      </tr>
-      <tr>
-        <td>Grafische vormgeving</td>
-        <td>24u</td>
-        <td>Voldoende</td>
-        <td>Desktop-weergave is netjes, huisstijl is herkenbaar</td>
-      </tr>
-      <tr>
-        <td>CSS/HTML responsive</td>
-        <td>16u</td>
-        <td>Onvoldoende</td>
-        <td>Mobiel is onbruikbaar op operationele dashboards</td>
-      </tr>
-      <tr>
-        <td>Instemmingsmodule (optie)</td>
-        <td>32u</td>
-        <td>Aanwezig</td>
-        <td>Gebouwd, maar kampt met dezelfde bugs als adviesaanvraag</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="highlight-box">
-    <p><strong>Aanbeveling:</strong> Bespreek deze tabel punt voor punt met FrisBEE. Items met status &ldquo;Gedeeltelijk&rdquo; of &ldquo;Defect&rdquo; die binnen de oorspronkelijke scope vallen, zijn garantiewerk, geen meerwerk. Items met &ldquo;Niet gevonden&rdquo; vereisen opheldering: zijn ze gebouwd maar verborgen, of niet geleverd?</p>
-  </div>
-
-  <span class="page-num">10</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 11: MVP-BEOORDELING                       -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="ch6">
-  <span class="section-label">Hoofdstuk 6</span>
-  <h2 class="section-title">MVP-Beoordeling</h2>
-
-  <p>De vraag is niet of ORganized een goed idee is. Dat is het. De vraag is of het platform in de huidige staat &euro;1.000 per jaar waard is voor een OR-voorzitter die het voor het eerst opent.</p>
-
-  <h3 class="sub-title">Functionaliteitsmatrix</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Functie</th>
-        <th>Aanwezig</th>
-        <th>Werkend</th>
-        <th>MVP-ready</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>Inloggen met rolselectie</td><td>Ja</td><td>Ja</td><td>Ja</td></tr>
-      <tr><td>Dashboard organisatie-admin</td><td>Ja</td><td>Ja</td><td>Ja</td></tr>
-      <tr><td>Dashboard bestuurder/OR/voorzitter</td><td>Ja</td><td>Desktop: ja</td><td>Nee (mobiel)</td></tr>
-      <tr><td>Adviesaanvraag indienen (bestuurder)</td><td>Ja</td><td>Gedeeltelijk</td><td>Nee</td></tr>
-      <tr><td>Adviesaanvraag beantwoorden (OR)</td><td>Ja</td><td>Gedeeltelijk</td><td>Nee</td></tr>
-      <tr><td>Instemmingsaanvraag</td><td>Ja</td><td>Gedeeltelijk (zelfde bugs)</td><td>Nee</td></tr>
-      <tr><td>Reglement generator</td><td>Ja</td><td>Nee (output defect)</td><td>Nee</td></tr>
-      <tr><td>Convenant generator</td><td>Niet vindbaar</td><td>&mdash;</td><td>Nee</td></tr>
-      <tr><td>WOR-kennisbank / uitleg bij stappen</td><td>Gedeeltelijk</td><td>Gedeeltelijk</td><td>Acceptabel</td></tr>
-    </tbody>
-  </table>
-
-  <h3 class="sub-title">De business case: waarom dit er toe doet</h3>
-  <p>Het business plan beschrijft een freemium-model: gratis modules trekken OR&rsquo;s aan, betaalde modules (adviesaanvraag, instemmingsaanvraag) genereren omzet. De prognose begint met 120 betalende klanten in 2026, groeiend naar 1.920 in 2032.</p>
-
-  <p>Dit model werkt alleen als:</p>
-  <ul style="list-style: none; padding: 0; margin: 0.5rem 0;">
-    <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; De gratis modules (reglement generator, startende OR) daadwerkelijk werken en indruk maken</li>
-    <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; De betaalde modules (adviesaanvraag, instemmingsaanvraag) frictieloos zijn</li>
-    <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; De eerste gebruikers ambassadeurs worden in plaats van critici</li>
-  </ul>
-
-  <p>In de huidige staat is het risico re&euml;el dat de eerste betalende klant data verliest bij het opslaan van een adviesaanvraag, een OR-lid op telefoon een onbruikbaar scherm ziet, of de reglement generator een PDF produceert met <code>#ONDERNEMINGNAAM#</code> in de titel. Elk van deze scenario&rsquo;s vernietigt het vertrouwen dat nodig is voor mond-tot-mondreclame, het primaire groeimodel uit het marketingplan.</p>
-
-  <span class="page-num">11</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 12: STRATEGISCHE AFWEGING                  -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="ch6b">
-  <span class="section-label">Hoofdstuk 7</span>
-  <h2 class="section-title">Strategische Afweging: Fixen of Herbouwen?</h2>
-
-  <p>Voordat we de roadmap met fixes presenteren, is er een fundamentele vraag die beantwoord moet worden. De oorspronkelijke offerte van FrisBEE dateert uit mei 2024. Het platform is gebouwd op technologie&euml;n (proprietary PHP CMS, jQuery, server-rendered HTML) die op dat moment al niet meer state-of-the-art waren. Inmiddels zijn we twee jaar verder en is het landschap drastisch veranderd.</p>
-
-  <h3 class="sub-title">Wat er veranderd is sinds 2024</h3>
-
-  <p>De opkomst van AI-ondersteunde development heeft de kosten en doorlooptijd van softwareontwikkeling fundamenteel verlaagd. Wat in 2024 nog 216 uur kostte om te bouwen op een custom CMS, kan in 2026 met moderne frameworks (Next.js, Supabase, Tailwind) en AI-tooling in een fractie van die tijd worden gerealiseerd. Belangrijker: het resultaat is dan gebouwd op open standaarden, met een API-first architectuur die klaar is voor toekomstige uitbreidingen zoals AI-samenvattingen, mobiele apps en integraties met derden.</p>
-
-  <div class="highlight-box">
-    <p><strong>De kernvraag is niet &ldquo;wat kost het om de bugs te fixen?&rdquo; maar &ldquo;is het verstandig om nog meer uren te investeren in een platform dat op een verouderde, gesloten architectuur draait?&rdquo;</strong></p>
-  </div>
-
-  <h3 class="sub-title">Twee routes vooruit</h3>
-
-  <div class="finding-card finding-card--low">
-    <h4>Route A: Fix het huidige platform (korte termijn)</h4>
-    <ul>
-      <li><strong>Geschatte investering:</strong> 54 tot 72 uur bij FrisBEE</li>
-      <li><strong>Voordeel:</strong> Snelste weg naar een werkbare MVP. De basis staat er al</li>
-      <li><strong>Nadeel:</strong> Je blijft afhankelijk van FrisBEE en WebMan. Elke toekomstige aanpassing kost opnieuw uren bij dezelfde partij. De architectuur schaalt niet mee met de ambities uit het business plan (AI-integratie, internationale uitrol, community-platform)</li>
-      <li><strong>Geschikt als:</strong> je snel wilt valideren of de markt het product accepteert, en bereid bent om later alsnog te herbouwen</li>
-    </ul>
-  </div>
-
-  <div class="finding-card finding-card--low">
-    <h4>Route B: Herbouw op moderne stack (middellange termijn)</h4>
-    <ul>
-      <li><strong>Geschatte investering:</strong> vergelijkbaar met of lager dan de oorspronkelijke 216+ uur, dankzij AI-ondersteunde development</li>
-      <li><strong>Voordeel:</strong> Geen vendor lock-in. Open codebase op standaard frameworks. API-first, waardoor AI-features (automatische samenvattingen, slimme notificaties) native ingebouwd kunnen worden. Responsive by default. Eigendom van de code ligt volledig bij Lumenus B.V.</li>
-      <li><strong>Nadeel:</strong> Langere doorlooptijd voordat je live kunt. Vereist een andere development-partner</li>
-      <li><strong>Geschikt als:</strong> je ORganized wilt bouwen als een serieus schaalbaar SaaS-product, in lijn met de groeiprognose van 120 naar 1.920 betalende klanten</li>
-    </ul>
-  </div>
-
-  <div class="verdict-box">
-    <h4>Ons advies</h4>
-    <p>Ga het gesprek met FrisBEE aan over de garantie-fixes (route A). Gebruik die fase om de markt te valideren met een eerste groep OR's. Maar begin parallel met het verkennen van route B. De technologische wereld van 2026 maakt het mogelijk om een platform als ORganized sneller, goedkoper en toekomstbestendiger te bouwen dan twee jaar geleden denkbaar was. Het zou zonde zijn om de komende jaren duizenden euro's aan uren te besteden aan een architectuur die de ambities van ORganized uiteindelijk niet kan waarmaken.</p>
-  </div>
-
-  <span class="page-num">13</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 14: ROADMAP NAAR LANCERING                -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="ch7">
-  <span class="section-label">Hoofdstuk 8</span>
-  <h2 class="section-title">Roadmap naar Lancering</h2>
-
-  <p>Vijf gerichte fixes brengen ORganized van de huidige staat naar een werkbare MVP. De ureninschattingen zijn indicatief en bedoeld als uitgangspunt voor het gesprek met FrisBEE.</p>
-
-  <div class="roadmap-step">
-    <div class="roadmap-num">1</div>
-    <div class="roadmap-content">
-      <h4>Repareer &ldquo;Concept Opslaan&rdquo; (data-integriteit)</h4>
-      <p>Ontkoppel de formuliervalidatie van de opslagactie. &ldquo;Concept opslaan&rdquo; moet altijd de huidige staat naar de database schrijven, ongeacht lege velden. Validatie hoort alleen bij &ldquo;Definitief versturen&rdquo;. Voeg daarnaast een &ldquo;unsaved changes&rdquo; waarschuwing toe bij het verlaten van de pagina, zodat een misklik niet tot dataverlies leidt.</p>
-      <span class="roadmap-hours">12 &ndash; 16 uur</span>
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 2: INHOUDSOPGAVE                          -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="toc">
+      <span class="section-label">Inhoud</span>
+      <h2 class="section-title">Inhoudsopgave</h2>
+
+      <ol class="toc-list toc-list--compact">
+        <li><a href="#ch1">Samenvatting voor jou <span class="toc-page-num">3</span></a></li>
+        <li><a href="#ch2">Over het product en deze review <span class="toc-page-num">5</span></a></li>
+        <li><a href="#ch3">Wat we hebben gevonden <span class="toc-page-num">6</span></a></li>
+        <li><a href="#ch4">De onderliggende techniek <span class="toc-page-num">11</span></a></li>
+        <li><a href="#ch5">Komt het overeen met de offerte? <span class="toc-page-num">13</span></a></li>
+        <li><a href="#ch6">Is het klaar voor lancering? <span class="toc-page-num">15</span></a></li>
+        <li><a href="#ch6b">De grotere vraag: repareren of opnieuw bouwen? <span class="toc-page-num">18</span></a></li>
+        <li><a href="#ch7">Wat er voor lancering moet gebeuren <span class="toc-page-num">21</span></a></li>
+        <li><a href="#ch8">Vervolgstappen &amp; samenwerking <span class="toc-page-num">24</span></a></li>
+      </ol>
+
+      <span class="page-num">2</span>
     </div>
-  </div>
 
-  <div class="roadmap-step">
-    <div class="roadmap-num">2</div>
-    <div class="roadmap-content">
-      <h4>Mobiele responsive weergave</h4>
-      <p>Herschrijf de CSS-grids voor viewports onder 768px. De 3-kolommen layout moet overgaan naar gestapelde blokken. Het organisatie-dashboard bewijst dat dit in dezelfde codebase mogelijk is.</p>
-      <span class="roadmap-hours">8 &ndash; 12 uur</span>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 3: MANAGEMENT SAMENVATTING                -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="ch1">
+      <span class="section-label">Hoofdstuk 1</span>
+      <h2 class="section-title">Samenvatting voor jou</h2>
+
+      <p>Loes, dit is wat we hebben gevonden in het kort: ORganized staat er grotendeels, maar het is in de huidige
+        staat <strong>nog niet klaar om aan betalende klanten te geven</strong>. Er zitten een aantal fouten in die
+        tijdens de eerste proefsessies vrijwel zeker tot frustratie zullen leiden, en die fouten raken precies de plek
+        waar het gevoeligst is: het moment waarop een nieuwe gebruiker beslist of hij of zij wil betalen.</p>
+
+      <p>Het idee zelf is sterk. Er zijn 12.000 ondernemingsraden in Nederland en geen enkele andere softwareoplossing
+        voor het WOR-proces. De markt is er, en jouw kennis van het vakgebied is een echt voordeel. De vraag van dit
+        rapport is dus niet of het idee klopt, die vraag is allang beantwoord. De vraag is of de uitvoering nu al goed
+        genoeg is om gebruikers binnen te halen en te houden.</p>
+
+      <div class="highlight-box">
+        <p><strong>De drie zwaarste problemen.</strong><br>(1) &ldquo;Opslaan als concept&rdquo; doet helemaal niets,
+          waardoor bestuurders hun werk kwijtraken.<br>(2) De mobiele weergave klapt compleet in elkaar op een
+          telefoon.<br>(3) De heen-en-weer tussen bestuurder en OR is te rigide om in de praktijk te gebruiken.</p>
+      </div>
+
+      <span class="page-num">3</span>
     </div>
-  </div>
 
-  <div class="roadmap-step">
-    <div class="roadmap-num">3</div>
-    <div class="roadmap-content">
-      <h4>Ontgrendel de workflow (van waterval naar flexibel)</h4>
-      <p>Verwijder de harde blokkades op niet-kritieke stappen. OR-leden moeten asynchroon reacties kunnen toevoegen. Voeg een duidelijke statusindicator toe die toont wie er aan zet is: bestuurder, individuele OR-leden, of de voorzitter.</p>
-      <span class="roadmap-hours">24 &ndash; 32 uur</span>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 4: SAMENVATTING (vervolg) + ons oordeel    -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 1 &mdash; vervolg</span>
+
+      <p>Daarnaast levert de reglementgenerator een document op met lege plekken en logo&rsquo;s van een ander
+        FrisBEE-project, en de instemmingsmodule heeft last van precies dezelfde problemen als de adviesaanvraag.</p>
+
+      <p>Het goede nieuws: het fundament staat. De huisstijl op desktop oogt netjes, inloggen en rollen werken, en de
+        beveiliging van je beheeromgeving is in orde. Met naar schatting <strong>30 tot 45 ontwikkeluren</strong> aan
+        gerichte herstelwerkzaamheden bij FrisBEE kan het platform naar een staat gebracht worden waarmee je
+        daadwerkelijk kunt lanceren. De zwaarste twee problemen vallen wat ons betreft onder reparatie (geen meerwerk),
+        en daarvoor hoef je dus niet bij te betalen.</p>
+
+      <div class="verdict-box">
+        <h4>Ons oordeel</h4>
+        <p><strong>Nu nog niet lanceren.</strong> Het risico is te groot dat de eerste betalende klanten (OR-voorzitters
+          die niet technisch zijn) na &eacute;&eacute;n sessie afhaken. Bij een product zonder concurrentie krijg je
+          maar &eacute;&eacute;n kans op een eerste indruk. Eerst de herstelpunten uit hoofdstuk 8 doorvoeren, dan met
+          vertrouwen naar buiten.</p>
+      </div>
+
+      <span class="page-num">4</span>
     </div>
-  </div>
-
-  <span class="page-num">13</span>
-</div>
 
 
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 14: ROADMAP VERVOLG                       -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page">
-  <span class="section-label">Hoofdstuk 8 &mdash; vervolg</span>
-  <h2 class="section-title">Roadmap naar Lancering</h2>
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 4: CONTEXT & SCOPE                        -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="ch2">
+      <span class="section-label">Hoofdstuk 2</span>
+      <h2 class="section-title">Over het product en deze review</h2>
 
-  <div class="roadmap-step">
-    <div class="roadmap-num">4</div>
-    <div class="roadmap-content">
-      <h4>Repareer de reglement generator</h4>
-      <p>Fix de variabele-injectie in de PHP PDF-library (regex mapping op <code>#VARIABLE#</code> tags). Verwijder de Recreatheek/Animatheque dummy-branding uit de PDF-template.</p>
-      <span class="roadmap-hours">6 &ndash; 8 uur</span>
+      <h3 class="sub-title">Wat het product is</h3>
+      <p>ORganized helpt ondernemingsraden om de wettelijke procedures uit de Wet op de Ondernemingsraden (WOR) digitaal
+        af te handelen. De kern van het platform is de heen-en-weer tussen de bestuurder van een organisatie en de
+        OR-leden, met name rond adviesaanvragen (art. 25 WOR) en instemmingsaanvragen (art. 27 WOR). Een proces dat nu
+        nog vaak via Word-documenten en lange e-mailketens loopt, wordt door ORganized als gestructureerde workflow
+        aangeboden.</p>
+
+      <h3 class="sub-title">Wie het heeft gebouwd</h3>
+      <p>Het platform is gebouwd door FrisBEE, een webbureau uit Vlissingen, op hun eigen systeem &ldquo;WebMan&rdquo;.
+        Dit is een systeem dat zij zelf ontwikkelen en onderhouden. De oorspronkelijke offerte besloeg 216 ontwikkeluren
+        voor het basisplatform plus 32 optionele uren voor de instemmingsmodule. De gebruikte techniek (PHP en jQuery)
+        is functioneel, maar stamt qua aanpak uit een eerder tijdperk. Daar komen we in hoofdstuk 7 op terug.</p>
+
+      <h3 class="sub-title">Wat we hebben getest</h3>
+      <p>We hebben het platform gebruikt zoals een echte gebruiker dat zou doen, vanuit alle vijf de rollen die het kent
+        (bestuurder, voorzitter, OR-lid, een tweede OR-lid, en organisatie-beheerder). We hebben gekeken naar:</p>
+      <ul style="list-style: none; padding: 0; margin: 0.5rem 0;">
+        <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; De volledige flow van een adviesaanvraag, een
+          instemmingsaanvraag en de reglementgenerator</li>
+        <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; Hoe het platform aanvoelt voor mensen die niet
+          technisch zijn</li>
+        <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; Of het bruikbaar is op een mobiele telefoon</li>
+        <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; Of de beveiliging van je beheeromgeving op orde is
+        </li>
+        <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; Of wat er staat overeenkomt met wat in de
+          FrisBEE-offerte was beloofd</li>
+      </ul>
+
+      <h3 class="sub-title">De doelgroep: geen techneuten</h3>
+      <p>Een belangrijke context bij alles wat hierna komt: de eindgebruikers van ORganized zijn OR-leden. Dat zijn
+        werknemers die n&aacute;&aacute;st hun gewone baan in een ondernemingsraad zitten. Ze hebben weinig tijd, ze
+        zijn meestal niet technisch, en ze verwachten dat software gewoon werkt. Elke kleine drempel in het gebruik is
+        voor hen een reden om terug te vallen op de oude werkwijze. Dat maakt de afwerking van het platform belangrijker
+        dan bij de meeste andere SaaS-producten.</p>
+
+      <span class="page-num">5</span>
     </div>
-  </div>
 
-  <div class="roadmap-step">
-    <div class="roadmap-num">5</div>
-    <div class="roadmap-content">
-      <h4>Navigatie &amp; zichtbaarheid modules</h4>
-      <p>Maak de instemmingsaanvraag (indien gebouwd) vindbaar op het hoofddashboard. Corrigeer typo&rsquo;s (&ldquo;Toon voilledig&rdquo;). Voeg minimale onboarding toe zodat een nieuwe gebruiker begrijpt wat elke tegel doet.</p>
-      <span class="roadmap-hours">4 uur</span>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 5: FUNCTIONELE BEVINDINGEN (deel 1)       -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="ch3">
+      <span class="section-label">Hoofdstuk 3</span>
+      <h2 class="section-title">Wat we hebben gevonden</h2>
+
+      <h3 class="sub-title">De adviesaanvraag: het hart van het platform</h3>
+      <p>De adviesaanvraag (art. 25 WOR) is het belangrijkste en meest waardevolle onderdeel van ORganized. Het proces
+        bestaat uit 8 stappen waarin bestuurder en OR heen en weer met elkaar communiceren. In de huidige uitvoering is
+        dit gebouwd als &eacute;&eacute;n lang formulier dat in &eacute;&eacute;n sessie doorlopen moet worden, en daar
+        gaat het op een aantal punten mis.</p>
+
+      <div class="finding-card finding-card--critical">
+        <h4><span class="severity-badge severity-badge--critical">Kritiek</span> &ldquo;Opslaan als concept&rdquo; werkt
+          niet</h4>
+        <p>Wanneer een bestuurder halverwege het 8-stappen formulier op &ldquo;Opslaan als concept&rdquo; klikt zonder
+          alle velden te hebben ingevuld, gebeurt er niets zichtbaars en wordt er ook niets opgeslagen. De knop is door
+          de bouwer per ongeluk gekoppeld aan dezelfde controle als de knop &ldquo;Definitief versturen&rdquo;: zolang
+          niet alle 8 stappen volledig zijn ingevuld, doet hij in stilte helemaal niks. Het enige wat de gebruiker ziet
+          is dat het webadres bovenin even verspringt, een teken dat de meeste mensen niet opvalt.</p>
+        <p>Hier zitten drie problemen in:</p>
+        <ul>
+          <li><strong>Een conceptknop hoort niet te eisen dat het formulier al af is.</strong> Het hele punt van een
+            concept is dat het nog niet klaar is. De knop zou altijd moeten opslaan wat er staat, ook als er nog velden
+            leeg zijn</li>
+          <li><strong>Er verschijnt geen foutmelding.</strong> Geen popup, geen waarschuwing, niets. Een gebruiker die
+            de stille verspringing van het webadres mist, denkt simpelweg dat er iets is opgeslagen terwijl dat niet zo
+            is</li>
+          <li><strong>Er is geen waarschuwing bij verlaten van de pagina.</strong> Als een bestuurder per ongeluk de
+            pagina sluit, op een andere link klikt, of de browser ververst, is alles weg. Bij een misklik ben je een
+            half uur werk kwijt</li>
+        </ul>
+        <p><strong>Hoe wij dit zien:</strong> dit is een ontwerpfout, geen bewuste keuze. Een &ldquo;opslaan als
+          concept&rdquo;-knop die niet kan opslaan zonder dat het formulier af is, is per definitie niet werkend. Dit
+          valt wat ons betreft onder reparatie, niet onder meerwerk.</p>
+      </div>
+
+      <span class="page-num">6</span>
     </div>
-  </div>
-
-  <table class="financial-table" style="margin-top: 1rem;">
-    <thead>
-      <tr><th>Onderdeel</th><th>Uren (min)</th><th>Uren (max)</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>1. Concept opslaan</td><td>12</td><td>16</td></tr>
-      <tr><td>2. Mobiele responsive</td><td>8</td><td>12</td></tr>
-      <tr><td>3. Workflow ontgrendeling</td><td>24</td><td>32</td></tr>
-      <tr><td>4. Reglement generator</td><td>6</td><td>8</td></tr>
-      <tr><td>5. Navigatie &amp; modules</td><td>4</td><td>4</td></tr>
-      <tr class="total-row"><td><strong>Totaal</strong></td><td><strong>54</strong></td><td><strong>72</strong></td></tr>
-    </tbody>
-  </table>
-
-  <span class="page-num">14</span>
-</div>
 
 
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 15: VERVOLGSTAPPEN                        -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page" id="ch8">
-  <span class="section-label">Hoofdstuk 9</span>
-  <h2 class="section-title">Vervolgstappen &amp; Samenwerking</h2>
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 5b: FUNCTIONELE BEVINDINGEN (vervolg)     -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 3 &mdash; vervolg</span>
 
-  <h3 class="sub-title">Directe acties</h3>
+      <div class="finding-card finding-card--critical">
+        <h4><span class="severity-badge severity-badge--critical">Kritiek</span> De heen-en-weer dwingt een werkwijze af
+          die niet bestaat</h4>
+        <p>In de praktijk werkt het OR-proces zoals jij het zelf kent: heen-en-weer tussen bestuurder en raad, een vraag
+          tussendoor, een aanvulling, een korte reactie, een tweede ronde. Het platform is echter gebouwd alsof het een
+          papieren formulier is dat in &eacute;&eacute;n keer van boven naar beneden moet worden ingevuld. Een OR-lid
+          kan pas iets toevoegen als de vorige stap helemaal &ldquo;groen&rdquo; staat. De voorzitter kan pas
+          samenvatten als alle voorgaande stappen volledig afgerond zijn.</p>
+        <ul>
+          <li><strong>Gevolg voor de OR:</strong> gebruikers zien voortdurend &ldquo;Nog niet beschikbaar&rdquo;, zonder
+            dat duidelijk is wie er eigenlijk aan zet is</li>
+          <li><strong>Gevolg voor de bestuurder:</strong> moet alle 8 stappen in &eacute;&eacute;n keer invullen, kan
+            niet gaandeweg met de OR afstemmen</li>
+          <li><strong>Wat nodig is:</strong> losse stappen onafhankelijk van elkaar kunnen opslaan, en duidelijk maken
+            wie er aan zet is</li>
+        </ul>
+        <p><strong>Waarom dit erg is:</strong> het systeem dwingt een werkwijze af die niet matcht met hoe
+          medezeggenschap in de praktijk gaat. In veel eerste proefsessies is dit het punt waarop iemand denkt:
+          <em>&ldquo;dit werkt niet voor ons&rdquo;</em>.
+        </p>
+      </div>
 
-  <div class="finding-card finding-card--low">
-    <h4>Stap 1: Gesprek met FrisBEE voorbereiden</h4>
-    <p>Plan een gesprek met FrisBEE (Elco Simon) en loop hoofdstuk 5 (toetsing aan de offerte) punt voor punt door. De kernvraag: welke items zijn garantiewerk (bugs in opgeleverde functionaliteit) en welke zijn meerwerk? De concept-opslaan bug en de reglement generator fouten vallen redelijkerwijs onder garantie. Agensea kan dit gesprek helpen voorbereiden en desgewenst als technisch sparringpartner aanschuiven, zodat je niet alleen tegenover een developer zit.</p>
-  </div>
+      <div class="finding-card finding-card--high">
+        <h4><span class="severity-badge severity-badge--high">Hoog</span> Gebruikers zien niet wie er aan zet is</h4>
+        <p>Wanneer een OR-lid inlogt en een lopende adviesaanvraag opent, is niet in &eacute;&eacute;n oogopslag
+          duidelijk of de bal nu bij de bestuurder ligt, bij individuele OR-leden, of bij de voorzitter. Het scherm
+          toont alleen &ldquo;Nog niet beschikbaar&rdquo; zonder uitleg. Resultaat: niemand doet iets, omdat niemand
+          weet dat hij of zij aan de beurt is.</p>
+      </div>
 
-  <div class="finding-card finding-card--low">
-    <h4>Stap 2: Prioriteer de fixes</h4>
-    <p>De vijf fixes uit hoofdstuk 8 zijn geordend op impact. Als budget beperkt is, begin met fix 1 (concept opslaan) en fix 4 (reglement generator). Deze zijn het snelst op te lossen en hebben de grootste impact op gebruikersvertrouwen.</p>
-  </div>
-
-  <div class="finding-card finding-card--low">
-    <h4>Stap 3: Test opnieuw na fixes</h4>
-    <p>Na elke fix: test opnieuw met echte scenario&rsquo;s. Laat een OR-voorzitter uit je netwerk het systeem uitproberen. Feedback van een echte gebruiker is waardevoller dan elke technische review.</p>
-  </div>
-
-  <h3 class="sub-title">Benchmark: iBabs als referentie</h3>
-  <p>Je noemde zelf iBabs als inspiratiebron. Terecht. iBabs is een vergaderplatform voor besturen en raden dat laat zien hoe een SaaS-product voor niet-technische gebruikers eruit hoort te zien: strakke mobiele interface, duidelijke statusoverzichten, en een workflow die geen handleiding vereist. ORganized hoeft iBabs niet te kopi&euml;ren, maar het is de benchmark waartegen de UX gemeten moet worden. Een OR-voorzitter die iBabs kent en vervolgens ORganized opent, zal het verschil in afwerking direct merken. Dat is het niveau waar naartoe gewerkt moet worden.</p>
-
-  <span class="page-num">15</span>
-</div>
-
-
-<!-- ══════════════════════════════════════════════ -->
-<!-- PAGE 16: VERVOLGSTAPPEN (vervolg)              -->
-<!-- ══════════════════════════════════════════════ -->
-<div class="page">
-  <span class="section-label">Hoofdstuk 9 &mdash; vervolg</span>
-  <h2 class="section-title">Vervolgstappen &amp; Samenwerking</h2>
-
-  <h3 class="sub-title">Kostenraming Agensea</h3>
-  <p>Zoals afgesproken is deze review kosteloos uitgevoerd. Voor eventueel vervolgwerk hanteert Agensea een uurtarief van &euro;95 exclusief btw. Om vooraf duidelijkheid te geven over de investering, hieronder een indicatie per mogelijke vervolgactiviteit:</p>
-
-  <table class="financial-table">
-    <thead>
-      <tr>
-        <th>Activiteit</th>
-        <th>Geschatte uren</th>
-        <th>Indicatie kosten</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Voorbereiding en begeleiding gesprek FrisBEE</td>
-        <td>2 tot 3 uur</td>
-        <td>&euro;190 tot &euro;285</td>
-      </tr>
-      <tr>
-        <td>QA-hertest na elke FrisBEE-oplevering (per ronde)</td>
-        <td>3 tot 4 uur</td>
-        <td>&euro;285 tot &euro;380</td>
-      </tr>
-      <tr>
-        <td>UX-specificaties/wireframes voor verbeterde workflow</td>
-        <td>6 tot 8 uur</td>
-        <td>&euro;570 tot &euro;760</td>
-      </tr>
-      <tr>
-        <td>Strategisch advies (architectuur, AI-integratie, herbouw-analyse)</td>
-        <td>4 tot 6 uur</td>
-        <td>&euro;380 tot &euro;570</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <p>Dit zijn geen verplichtingen maar bouwstenen die je naar behoefte kunt inzetten. Je bepaalt zelf het tempo en de omvang. Er worden geen uren gemaakt zonder voorafgaande afstemming.</p>
-
-  <h3 class="sub-title">Hoe Agensea kan ondersteunen</h3>
-  <p>De rol van Agensea in dit traject is die van onafhankelijk adviseur, niet die van vervanger van FrisBEE. Als AI-first agency zien wij daarnaast kansen om op termijn bij te dragen aan de technologische doorontwikkeling van ORganized, of het nu gaat om het moderniseren van de huidige stack of het herbouwen op een toekomstbestendige architectuur. Concreet:</p>
-
-  <ul style="list-style: none; padding: 0; margin: 0.5rem 0;">
-    <li style="padding: 0.3rem 0; font-size: 1.1rem;">&#x2022; <strong>Quality assurance na fixes:</strong> onafhankelijke hertest na elke FrisBEE-oplevering</li>
-    <li style="padding: 0.3rem 0; font-size: 1.1rem;">&#x2022; <strong>UX-advies:</strong> concrete wireframes zodat FrisBEE precies weet wat gebouwd moet worden</li>
-    <li style="padding: 0.3rem 0; font-size: 1.1rem;">&#x2022; <strong>Technisch sparringpartner:</strong> mee aan tafel bij FrisBEE over garantiewerk vs. meerwerk</li>
-    <li style="padding: 0.3rem 0; font-size: 1.1rem;">&#x2022; <strong>Modernisatie en AI-strategie:</strong> verkenning van een toekomstbestendige architectuur met AI-native features zoals automatische samenvattingen van OR-input</li>
-  </ul>
-
-  <div class="verdict-box">
-    <h4>Afsluitend</h4>
-    <p>ORganized heeft alles in zich om de standaard te worden voor ondernemingsraden in Nederland. De markt is er (12.000 OR's), de concurrentie is er niet, en de domeinkennis is aanwezig. Wat nu nodig is, is de discipline om niet te vroeg live te gaan en de juiste keuze te maken over de technologische basis voor de komende jaren. Wij denken hier graag in mee.</p>
-  </div>
-
-  <span class="page-num">16</span>
-</div>
+      <span class="page-num">7</span>
+    </div>
 
 
-</div><!-- end #pdf-content -->
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 6: FUNCTIONELE BEVINDINGEN (deel 2)       -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 3 &mdash; vervolg</span>
 
-<script src="js/pdf.js"></script>
+      <h3 class="sub-title">De reglementgenerator: kapotte documenten</h3>
+      <p>De reglementgenerator is bedoeld om OR&rsquo;s in staat te stellen snel een rechtsgeldig OR-reglement op te
+        stellen op basis van hun eigen bedrijfsgegevens. De functie staat er, maar wat eruit komt is niet bruikbaar.</p>
+
+      <div class="finding-card finding-card--critical">
+        <h4><span class="severity-badge severity-badge--critical">Kritiek</span> Lege plekken in plaats van ingevulde
+          namen en getallen</h4>
+        <p>We hebben als voorzitter een reglement gegenereerd voor een testorganisatie ('SUPERTEST_BV') met een
+          zittingsduur van 3 jaar. De titel op pagina 1 luidde letterlijk:
+          <code>REGLEMENT ONDERNEMINGSRAAD #ONDERNEMINGNAAM#</code>. Op meerdere plekken in het document staan
+          vergelijkbare codes, zoals <code>#onafgebrokenindeor#</code>, op plekken waar gewoon een woord of getal hoort
+          te staan. De naam van de organisatie is dus nergens ingevuld. Ook de rekenkundige logica gaat mis: ondanks
+          &ldquo;3 jaar&rdquo; in de keuzelijst staat er in de uiteindelijke tekst <em>&ldquo;De leden treden om de
+            tegelijk af&rdquo;</em>. Het cijfer is uit de zin gevallen.
+        </p>
+      </div>
+
+      <div class="finding-card finding-card--medium">
+        <h4><span class="severity-badge severity-badge--medium">Medium</span> Logo&rsquo;s van een andere klant in de
+          PDF</h4>
+        <p>De PDF-opmaak bevat op meerdere plekken de woorden &lsquo;Recreatheek&rsquo; en &lsquo;Animatheque&rsquo; in
+          koppen en logo&rsquo;s. Dat zijn andere projecten van FrisBEE, en hun naam staat per ongeluk in jouw output.
+          Dit is een overblijfsel van een eerder sjabloon dat niet is opgeruimd.</p>
+      </div>
+
+      <p><strong>Waarom dit een groot probleem is:</strong> dit is een document dat een OR-voorzitter uitprint en aan
+        een bestuurder of HR-afdeling overhandigt. Het is de eerste keer dat het platform iets tastbaars oplevert. Als
+        wat eruit komt onleesbaar is of een vreemde bedrijfsnaam bevat, is het vertrouwen in het hele product weg. En
+        bij een gratis instapmodule is dat juist het moment waarop iemand zou moeten besluiten <em>&ldquo;ja, hier wil
+          ik voor betalen&rdquo;</em>.</p>
+
+      <span class="page-num">8</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 9: INSTEMMINGSAANVRAAG                     -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 3 &mdash; vervolg</span>
+
+      <h3 class="sub-title">De instemmingsaanvraag: bestaat wel, heeft dezelfde problemen</h3>
+      <p>De instemmingsaanvraag (art. 27 WOR) was als optionele module opgenomen in de FrisBEE-offerte (32 extra uren).
+        Hier was eerder twijfel over, en die kunnen we wegnemen: de module is gewoon aanwezig op het
+        bestuurder-dashboard, onder de tegel &ldquo;Doe een nieuw instemmingsverzoek aan de OR&rdquo;. De
+        <strong>bouwuren</strong> zijn dus geleverd.
+      </p>
+
+      <div class="highlight-box">
+        <p><strong>Maar:</strong> deze module heeft last van precies dezelfde problemen als de adviesaanvraag: de
+          niet-werkende conceptknop, de rigide heen-en-weer en de onduidelijke statusweergave. De herstelpunten uit
+          hoofdstuk 8 gelden dus voor beide modules tegelijk; ze hoeven niet dubbel gerepareerd te worden.</p>
+      </div>
+
+      <span class="page-num">9</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 8: FUNCTIONELE BEVINDINGEN (deel 3)       -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 3 &mdash; vervolg</span>
+
+      <h3 class="sub-title">Halve vertalingen en typefouten</h3>
+      <p>Op meerdere plekken in het platform staan teksten die er onverzorgd uitzien, alsof ze uit het Engels zijn
+        overgezet zonder dat er iemand taalkundig overheen is gegaan. Een paar voorbeelden uit het
+        adviesaanvraag-overzicht:</p>
+
+      <div class="finding-card finding-card--medium">
+        <h4><span class="severity-badge severity-badge--medium">Medium</span> Rommelige teksten in het scherm</h4>
+        <ul>
+          <li><strong>&ldquo;Nee adviesaanvragen Gevonden&rdquo;</strong>. Moet zijn: &ldquo;Geen adviesaanvragen
+            gevonden&rdquo;. Dit is een directe vertaling van het Engelse &ldquo;No advisories found&rdquo;</li>
+          <li><strong>&ldquo;New adviesaanvraag&rdquo;</strong>. De knop om een nieuwe aanvraag te starten is half
+            Engels gebleven</li>
+          <li><strong>&ldquo;Records per pagina&rdquo;</strong>. Geen gangbaar Nederlands; &ldquo;Resultaten per
+            pagina&rdquo; is wat gebruikers verwachten</li>
+          <li><strong>&ldquo;Toon voilledig&rdquo;</strong>. Typefout; moet &ldquo;Toon volledig&rdquo; zijn</li>
+        </ul>
+        <p>Op zichzelf is elk van deze dingen klein. Maar voor een product van &euro;1.000 per jaar dat zich richt op
+          Nederlandse OR-leden, stapelen ze zich op tot een indruk van onaf werk. Dat ondermijnt precies het vertrouwen
+          dat nodig is om mensen van een gratis proefsessie naar een abonnement te bewegen.</p>
+      </div>
+
+      <h3 class="sub-title">Modules die in de plannen staan maar niet op het platform</h3>
+      <p>Uit de offerte en uit je eigen business plan komen nog een aantal onderdelen die we tijdens onze tests niet
+        hebben kunnen vinden. Mogelijk zijn ze wel gebouwd maar ergens verborgen; mogelijk zijn ze (nog) niet
+        opgeleverd. Dit verdient opheldering bij FrisBEE.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Waar beloofd</th>
+            <th>Gevonden op het platform</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Convenantgenerator</td>
+            <td>Offerte</td>
+            <td>Niet gevonden</td>
+          </tr>
+          <tr>
+            <td>Startende OR-module</td>
+            <td>Business plan</td>
+            <td>Niet gevonden</td>
+          </tr>
+          <tr>
+            <td>Profiel OR-lid / &ldquo;Ben ik geschikt?&rdquo;</td>
+            <td>Business plan</td>
+            <td>Niet gevonden</td>
+          </tr>
+          <tr>
+            <td>Checklistfunctionaliteit</td>
+            <td>Business plan</td>
+            <td>Niet gevonden</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <span class="page-num">10</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 7: TECHNISCHE ARCHITECTUUR                -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="ch4">
+      <span class="section-label">Hoofdstuk 4</span>
+      <h2 class="section-title">De onderliggende techniek</h2>
+
+      <p>Deze sectie gaat kort in op waarop ORganized is gebouwd. De technische details zijn voor jou minder belangrijk
+        dan wat ze betekenen, en dat schrijven we er telkens naast.</p>
+
+      <h3 class="sub-title">Waar het platform op draait</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Onderdeel</th>
+            <th>Gebruikte techniek</th>
+            <th>Wat dat betekent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Het systeem achter de schermen</td>
+            <td>PHP, binnen het eigen FrisBEE-systeem</td>
+            <td>Werkt, maar alleen FrisBEE kan er iets mee</td>
+          </tr>
+          <tr>
+            <td>Het beheer- en publicatiesysteem</td>
+            <td>WebMan 2026</td>
+            <td>Eigen ontwerp van FrisBEE, beperkte flexibiliteit</td>
+          </tr>
+          <tr>
+            <td>Hoe schermen worden opgebouwd</td>
+            <td>jQuery (een oudere bouwstijl)</td>
+            <td>Functioneel, maar voelt aan als een vorige generatie</td>
+          </tr>
+          <tr>
+            <td>Waar de data in staat</td>
+            <td>MySQL</td>
+            <td>Gangbaar en prima</td>
+          </tr>
+          <tr>
+            <td>Inloggen en rollen</td>
+            <td>Standaard PHP-sessies</td>
+            <td>Werkt zoals het hoort</td>
+          </tr>
+          <tr>
+            <td>Waar het platform gehost is</td>
+            <td>Gedeelde hosting via FrisBEE</td>
+            <td>Voldoende voor de huidige omvang</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <span class="page-num">11</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 12: TECHNIEK (vervolg)                     -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 4 &mdash; vervolg</span>
+
+      <h3 class="sub-title">Afhankelijkheid van &eacute;&eacute;n leverancier</h3>
+      <p>Het platform draait op WebMan, het eigen systeem van FrisBEE. Concreet betekent dit dat je voor <em>elke</em>
+        aanpassing, hoe klein ook, bij FrisBEE moet zijn. Er is geen gangbare technische basis die een andere
+        ontwikkelaar zou kunnen overnemen, en er is geen standaard koppeling waarmee andere systemen (bijvoorbeeld een
+        boekhoudpakket of een AI-assistent) zouden kunnen aansluiten.</p>
+
+      <div class="highlight-box">
+        <p><strong>Dit is geen acuut probleem, maar wel iets om bewust van te zijn.</strong> Zolang de samenwerking met
+          FrisBEE goed verloopt, is het werkbaar. Maar voor de langetermijn-ambities uit je business plan
+          (AI-ondersteuning, een mobiele app, internationale uitrol) vormt deze afhankelijkheid een plafond. Daar komen
+          we in hoofdstuk 7 op terug.</p>
+      </div>
+
+      <h3 class="sub-title">Wat de techniek w&eacute;l goed doet</h3>
+      <p>Het inloggen en het onderscheid tussen rollen werkt zoals het hoort. Je beheeromgeving blokkeert foutieve
+        pogingen zonder om te vallen. De &ldquo;wachtwoord vergeten&rdquo;-functie doet wat hij moet doen. De
+        basisbeveiliging is op orde.</p>
+
+      <div class="finding-card finding-card--critical">
+        <h4><span class="severity-badge severity-badge--critical">Kritiek</span> Op een telefoon is het platform
+          onbruikbaar</h4>
+        <p>Op kleinere schermen, zoals een mobiele telefoon, klapt de opmaak van de dashboards voor bestuurder,
+          voorzitter en OR-lid compleet in elkaar. Een kop als &ldquo;WELKOM&rdquo; wordt letter voor letter onder
+          elkaar weergegeven. Formulieren zijn niet meer te bedienen. Opvallend genoeg werkt het organisatie-dashboard
+          (voor beheerders) <em>w&eacute;l</em> netjes op een telefoon. De kennis om het goed te doen is dus in huis bij
+          FrisBEE. Het is alleen niet voor de rest van het platform gebruikt.</p>
+      </div>
+
+      <span class="page-num">12</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 10: TOETSING AAN DE OFFERTE               -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="ch5">
+      <span class="section-label">Hoofdstuk 5</span>
+      <h2 class="section-title">Komt het overeen met de offerte?</h2>
+
+      <p>In offerte 202403.06v2 heeft FrisBEE 216 basisuren opgesteld plus 32 optionele uren voor de instemmingsmodule.
+        In de tabel hieronder kijken we per beloofde functie of hij aanwezig is en of hij werkt zoals je mag verwachten.
+        Dit overzicht is bedoeld als basis voor het gesprek met FrisBEE: per regel zie je waar het gesprek over moet
+        gaan.</p>
+
+      <table class="financial-table">
+        <thead>
+          <tr>
+            <th>Beloofd onderdeel</th>
+            <th>Uren in offerte</th>
+            <th>Status</th>
+            <th>Toelichting</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Adviesaanvraag (8-stappen proces)</td>
+            <td>Deel van 120u PHP</td>
+            <td>Gedeeltelijk</td>
+            <td>Functie staat er, maar concept-opslaan werkt niet en het proces is te rigide</td>
+          </tr>
+          <tr>
+            <td>Dashboards per rol</td>
+            <td>Deel van 120u PHP</td>
+            <td>Gedeeltelijk</td>
+            <td>Desktop werkt, maar op een telefoon is het onbruikbaar</td>
+          </tr>
+          <tr>
+            <td>E-mailmeldingen bij statuswijziging</td>
+            <td>Deel van 120u PHP</td>
+            <td>Niet vast te stellen</td>
+            <td>Er is geen logboek zichtbaar in het platform. Aan FrisBEE vragen hoe dit te controleren is</td>
+          </tr>
+          <tr>
+            <td>Samenvatting OR-reacties</td>
+            <td>Deel van 120u PHP</td>
+            <td>Aanwezig</td>
+            <td>Stap is aanwezig maar wordt geblokkeerd door de rigide werkvolgorde</td>
+          </tr>
+          <tr>
+            <td>Reglementgenerator</td>
+            <td>Deel van 120u PHP</td>
+            <td>Kapot</td>
+            <td>Lege plekken niet ingevuld, logo&rsquo;s van een andere klant in de PDF</td>
+          </tr>
+          <tr>
+            <td>Convenantgenerator</td>
+            <td>Deel van 120u PHP</td>
+            <td>Niet gevonden</td>
+            <td>Niet teruggevonden op het platform. Navragen bij FrisBEE</td>
+          </tr>
+          <tr>
+            <td>Grafische vormgeving</td>
+            <td>24u</td>
+            <td>Voldoende</td>
+            <td>Desktop-weergave is netjes, huisstijl is herkenbaar</td>
+          </tr>
+          <tr>
+            <td>Mobiele weergave</td>
+            <td>16u</td>
+            <td>Onvoldoende</td>
+            <td>Op telefoons klapt de opmaak in elkaar op de belangrijkste schermen</td>
+          </tr>
+          <tr>
+            <td>Instemmingsmodule (optie)</td>
+            <td>32u</td>
+            <td>Aanwezig</td>
+            <td>Gebouwd, maar heeft last van dezelfde problemen als de adviesaanvraag</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <span class="page-num">13</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 14: OFFERTE-ADVIES                         -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 5 &mdash; vervolg</span>
+
+      <div class="highlight-box">
+        <p><strong>Advies voor het gesprek met FrisBEE:</strong> loop deze tabel regel voor regel door. Alles met status
+          &ldquo;Gedeeltelijk&rdquo; of &ldquo;Kapot&rdquo; dat binnen de oorspronkelijke afspraken valt, is wat ons
+          betreft reparatie, en dus geen meerwerk en geen extra kosten. Voor items met &ldquo;Niet gevonden&rdquo; is de
+          vraag: zijn ze gebouwd en ergens verborgen, of zijn ze (nog) niet opgeleverd? Beide antwoorden vragen om
+          opvolging.</p>
+      </div>
+
+      <span class="page-num">14</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 11: MVP-BEOORDELING                       -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="ch6">
+      <span class="section-label">Hoofdstuk 6</span>
+      <h2 class="section-title">Is het klaar voor lancering?</h2>
+
+      <p>De vraag is niet of ORganized een goed idee is. Dat is het. De vraag is of het platform in de huidige staat
+        &euro;1.000 per jaar waard is voor een OR-voorzitter die het voor het eerst opent. En het antwoord daarop is: nu
+        nog niet.</p>
+
+      <h3 class="sub-title">Overzicht per functie</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Functie</th>
+            <th>Aanwezig</th>
+            <th>Werkend</th>
+            <th>Klaar voor lancering</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inloggen met rolkeuze</td>
+            <td>Ja</td>
+            <td>Ja</td>
+            <td>Ja</td>
+          </tr>
+          <tr>
+            <td>Dashboard organisatie-beheerder</td>
+            <td>Ja</td>
+            <td>Ja</td>
+            <td>Ja</td>
+          </tr>
+          <tr>
+            <td>Dashboard bestuurder / OR / voorzitter</td>
+            <td>Ja</td>
+            <td>Op desktop wel</td>
+            <td>Nee (mobiel kapot)</td>
+          </tr>
+          <tr>
+            <td>Adviesaanvraag indienen (bestuurder)</td>
+            <td>Ja</td>
+            <td>Gedeeltelijk</td>
+            <td>Nee</td>
+          </tr>
+          <tr>
+            <td>Adviesaanvraag beantwoorden (OR)</td>
+            <td>Ja</td>
+            <td>Gedeeltelijk</td>
+            <td>Nee</td>
+          </tr>
+          <tr>
+            <td>Instemmingsaanvraag</td>
+            <td>Ja</td>
+            <td>Gedeeltelijk (zelfde problemen)</td>
+            <td>Nee</td>
+          </tr>
+          <tr>
+            <td>Reglementgenerator</td>
+            <td>Ja</td>
+            <td>Nee (PDF kapot)</td>
+            <td>Nee</td>
+          </tr>
+          <tr>
+            <td>Convenantgenerator</td>
+            <td>Niet teruggevonden</td>
+            <td>&mdash;</td>
+            <td>Nee</td>
+          </tr>
+          <tr>
+            <td>Uitleg bij stappen / kennisbank WOR</td>
+            <td>Gedeeltelijk</td>
+            <td>Gedeeltelijk</td>
+            <td>Acceptabel</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <span class="page-num">15</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 16: BUSINESS CASE                          -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 6 &mdash; vervolg</span>
+
+      <h3 class="sub-title">Waarom dit er voor je business plan toe doet</h3>
+      <p>Je business plan beschrijft een freemium-model: gratis onderdelen trekken OR&rsquo;s aan, de betaalde
+        onderdelen (adviesaanvraag, instemmingsaanvraag) leveren de omzet. De prognose begint met 120 betalende klanten
+        in 2026 en groeit naar 1.920 in 2032.</p>
+
+      <p>Dat model werkt alleen als aan drie dingen is voldaan:</p>
+      <ul style="list-style: none; padding: 0; margin: 0.5rem 0;">
+        <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; De gratis onderdelen (reglementgenerator, startende
+          OR) werken daadwerkelijk en maken indruk</li>
+        <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; De betaalde onderdelen voelen soepel en moeiteloos
+          aan</li>
+        <li style="padding: 0.2rem 0; font-size: 1.1rem;">&#x2022; De eerste gebruikers worden ambassadeurs in plaats
+          van critici</li>
+      </ul>
+
+      <p>In de huidige staat is het risico re&euml;el dat een eerste betalende klant werk kwijtraakt in het conceptveld,
+        dat een OR-lid op zijn telefoon een onleesbaar scherm ziet, of dat de reglementgenerator een document produceert
+        met <code>#ONDERNEMINGNAAM#</code> in de titel. Elk van die drie scenario&rsquo;s sloopt het vertrouwen dat
+        nodig is voor mond-tot-mondreclame. En mond-tot-mond is in je eigen marketingplan de belangrijkste groeimotor.
+      </p>
+
+      <span class="page-num">16</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 12: JURIDISCHE TOETSING                   -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 6 &mdash; vervolg</span>
+
+      <h3 class="sub-title">Juridische toetsing: nog niet gedaan, maar wel nodig</h3>
+      <p>Een belangrijke kanttekening bij alles in dit rapport: wij hebben het platform getoetst op <strong>werking en
+          gebruikerservaring</strong>, niet op <strong>juridische conformiteit</strong>. Voor een tool die wettelijke
+        WOR-procedures digitaliseert is dat laatste geen formaliteit, maar een harde voorwaarde voor lancering. Voordat
+        je betalende klanten aansluit, moet voor elk kernproces worden nagegaan of de digitale uitvoering voldoet aan
+        wat de wet eist:</p>
+      <ul style="list-style: none; padding: 0; margin: 0.5rem 0;">
+        <li style="padding: 0.2rem 0; font-size: 1.05rem;">&#x2022; <strong>Termijnen.</strong> De WOR schrijft vaste
+          termijnen voor. Bewaakt het platform die en zijn ze achteraf controleerbaar?</li>
+        <li style="padding: 0.2rem 0; font-size: 1.05rem;">&#x2022; <strong>Vormvereisten.</strong> Een adviesaanvraag,
+          reactie en besluit moeten aantoonbaar schriftelijk en volgens vaste vorm zijn uitgewisseld. Heeft de digitale
+          versie voldoende bewijswaarde?</li>
+        <li style="padding: 0.2rem 0; font-size: 1.05rem;">&#x2022; <strong>Stemming en besluitvorming.</strong> Is de
+          digitale vastlegging van OR-stemmen juridisch houdbaar bij een eventueel geschil?</li>
+        <li style="padding: 0.2rem 0; font-size: 1.05rem;">&#x2022; <strong>Bewaartermijnen en AVG.</strong> Hoe lang
+          worden documenten bewaard, en voldoet dat aan de wettelijke bewaartermijnen en privacywetgeving?</li>
+        <li style="padding: 0.2rem 0; font-size: 1.05rem;">&#x2022; <strong>Verwerkersovereenkomst.</strong> Is er een
+          overeenkomst met FrisBEE over hoe ze met de persoonsgegevens omgaan? Waar staat de data (in de EU)? Hoe is een
+          datalek-procedure geregeld?</li>
+        <li style="padding: 0.2rem 0; font-size: 1.05rem;">&#x2022; <strong>Reglementgenerator-output.</strong> Ook
+          n&aacute;dat de technische fouten hersteld zijn, moet een WOR-jurist bevestigen dat de gegenereerde tekst
+          inhoudelijk klopt met de huidige wetgeving.</li>
+      </ul>
+      <div class="highlight-box">
+        <p><strong>Wat wij hier aanraden:</strong> laat een WOR-jurist of een ambtelijk secretaris met ervaring in
+          digitale medezeggenschap een korte juridische toets uitvoeren, &oacute;f laat FrisBEE schriftelijk bevestigen
+          op welke juridische normen het platform is gebouwd en welke toets daarop heeft plaatsgevonden. Zonder dit
+          antwoord is geen enkele lanceringsdatum verstandig, hoe goed de software op gebruikersniveau verder ook werkt.
+          Dit is geen gebied waar wij op willen factureren (het hoort bij een jurist), maar wij kunnen je wel helpen bij
+          het formuleren van de juiste vragen aan FrisBEE.</p>
+      </div>
+
+      <span class="page-num">17</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 12: STRATEGISCHE AFWEGING                  -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="ch6b">
+      <span class="section-label">Hoofdstuk 7</span>
+      <h2 class="section-title">De grotere vraag: repareren of opnieuw bouwen?</h2>
+
+      <p>Voordat we de herstelpunten presenteren, is er een grotere vraag die in de komende maanden onder ogen moet
+        worden gezien. Die gaat niet over fouten. Die gaat over <em>generatie</em>. De oorspronkelijke offerte van
+        FrisBEE dateert uit mei 2024. Het platform voelt aan als een website uit ongeveer 2020-2021, en dat heeft
+        gevolgen die verder reiken dan dit rapport.</p>
+
+      <h3 class="sub-title">Wat we bedoelen met &ldquo;generatie&rdquo;</h3>
+
+      <p>Het zit in kleine dingen die samen een groot verschil maken: elke klik laadt de hele pagina opnieuw (in plaats
+        van soepel door te schuiven zoals in moderne webapps), knoppen en formulieren zien er per scherm net iets anders
+        uit, en er is weinig visuele terugkoppeling als het systeem iets aan het doen is: geen laad-animatie, geen
+        &ldquo;even geduld&rdquo;-melding, geen bevestiging dat een actie geslaagd is. De gebruiker raadt voortdurend of
+        er iets gebeurt.</p>
+
+      <p>Voor je doelgroep is dit belangrijker dan het lijkt. Een bestuurder die voor het eerst inlogt, vergelijkt
+        ORganized onbewust met de tools die hij dagelijks gebruikt: zijn bank-app, Microsoft 365, Mollie, misschien
+        Notion of Teams. Bij &euro;1.000 per jaar wordt die vergelijking ook bewust gemaakt. Een omgeving die
+        &ldquo;doet denken aan een ouder portaal&rdquo; verliest niet op functionaliteit, maar op vertrouwen. En bij een
+        freemium-model, waarin mensen eerst gratis mogen rondkijken voordat ze besluiten te betalen, is vertrouwen
+        letterlijk wat je verkoopt.</p>
+
+      <p>Dit is geen kritiek op FrisBEE. Zij hebben binnen hun eigen manier van bouwen (het WebMan-systeem dat ze al
+        jaren gebruiken) geleverd wat haalbaar is. Het is een observatie over de tijd waarin we leven: de markt waarin
+        jij nu lanceert is in vier jaar wezenlijk veranderd, en gebruikers verwachten in 2026 simpelweg meer.</p>
+
+      <div class="highlight-box">
+        <p><strong>De kernvraag is niet &ldquo;wat kost het om de fouten te herstellen?&rdquo; maar &ldquo;is het
+            verstandig om nog jaren te blijven investeren in een platform waarvan de bouwwijze uit een vorige generatie
+            komt?&rdquo;</strong></p>
+      </div>
+
+      <span class="page-num">18</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 14: ROUTE A                               -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 7 &mdash; vervolg</span>
+
+      <h3 class="sub-title">Twee routes vooruit</h3>
+
+      <div class="finding-card finding-card--low">
+        <h4>Route A: repareren bij FrisBEE, maar alleen onder drie voorwaarden</h4>
+        <p>Laat FrisBEE de herstelpunten uit hoofdstuk 8 oppakken (30 tot 45 uur, ongeveer 2 tot 3 weken doorlooptijd).
+          Op papier is dit de snelste weg naar een werkend platform. Maar deze route is alleen verstandig als aan drie
+          voorwaarden is voldaan:</p>
+        <ul>
+          <li><strong>1. De herstelpunten vallen nog binnen de oplevergarantie.</strong> Dat wil zeggen: FrisBEE voert
+            ze uit zonder nieuwe factuur. Als er een nieuwe offerte tegenover zou moeten staan, zijn dezelfde uren bij
+            een moderne bouwwijze vrijwel altijd effectiever besteed</li>
+          <li><strong>2. Je hebt nog vertrouwen in FrisBEE als samenwerkingspartner voor de komende jaren.</strong> Niet
+            alleen in de kwaliteit van het werk, maar ook in het tempo, de bereikbaarheid en de communicatie. Zonder dat
+            vertrouwen verlengt elke reparatieronde alleen een situatie die je later alsnog moet oplossen</li>
+          <li><strong>3. Contractueel is helder dat je de code en het project desgewenst later kunt overdragen aan een
+              andere partij.</strong> Een &ldquo;exit-afspraak&rdquo;, zodat je niet vast komt te zitten als de
+            samenwerking op termijn toch wringt</li>
+        </ul>
+        <p>Als &eacute;&eacute;n van deze drie voorwaarden niet klopt, is Route B ineens niet langer een dure omweg,
+          maar rationeel de goedkopere keuze. Iedere uur die je nu investeert in een bouwwijze die je over een jaar toch
+          wilt verlaten, is een uur die je beter meteen in een nieuwe basis had kunnen steken.</p>
+      </div>
+
+      <span class="page-num">19</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 15: ROUTE B + ADVIES                      -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 7 &mdash; vervolg</span>
+
+      <div class="finding-card finding-card--low">
+        <h4>Route B: parallel verkennen of opnieuw bouwen zinvol is</h4>
+        <ul>
+          <li><strong>Onze inschatting:</strong> een functioneel gelijkwaardig platform is met de huidige bouwwijzen
+            (moderne webtechnieken gecombineerd met AI-ondersteund ontwikkelen zoals wij dat intern toepassen) in
+            <strong>40 tot 60 uur</strong> te bouwen, tegenover de 216 uur uit de FrisBEE-offerte
+          </li>
+          <li><strong>Waarom dit verschil:</strong> niet omdat wij sneller typen, maar omdat een groot deel van het
+            traditionele bouwwerk (formuliercontroles, knoppen, de koppeling tussen opslag en weergave) in moderne
+            bouwwijzen niet meer met de hand geschreven hoeft te worden. We lichten de aannames graag toe in een
+            vervolggesprek</li>
+          <li><strong>Voordeel:</strong> geen afhankelijkheid meer van &eacute;&eacute;n leverancier. De code is
+            eigendom van Lumenus B.V. Mobiel werkt vanaf dag &eacute;&eacute;n. AI-functies (zoals automatische
+            samenvattingen van OR-reacties) kunnen native ingebouwd worden</li>
+          <li><strong>Toekomstbestendig:</strong> een moderne basis groeit mee met je ambities. Uitbreidingen (extra
+            modules, een mobiele app, koppelingen met andere systemen, internationale uitrol) zijn dan een kwestie van
+            &eacute;&eacute;n tot enkele dagen per stuk, in plaats van een groot project met offertegesprek. Je bouwt
+            niet opnieuw tegen hetzelfde plafond aan over twee jaar</li>
+          <li><strong>Nadeel:</strong> je hebt een andere ontwikkelpartner nodig, en het kost aanloop voordat de nieuwe
+            versie klaar is</li>
+          <li><strong>Geschikt als:</strong> je ORganized wilt bouwen als een echt schaalbaar product, in lijn met de
+            groei van 120 naar 1.920 betalende klanten uit je eigen prognose</li>
+        </ul>
+      </div>
+
+      <div class="verdict-box">
+        <h4>Ons advies</h4>
+        <p>Beantwoord eerst de drie voorwaarden hierboven (garantie, vertrouwen, exit-afspraak). Als alle drie groen
+          staan, is Route A inderdaad de verstandige volgorde: repareren, lanceren, inkomsten opbouwen, en ondertussen
+          rustig Route B verkennen voor later. Als &eacute;&eacute;n van de drie niet klopt, zou je Route B juist
+          <em>niet</em> moeten uitstellen. Dan is het geen dure vlucht naar voren, maar simpelweg de route waarop je
+          geld rendement oplevert in plaats van wegstroomt.
+        </p>
+        <p>Wat wij hoe dan ook aanraden: begin het gesprek met FrisBEE <strong>nu</strong>, met hoofdstuk 5 in de hand.
+          De manier waarop zij op dit rapport reageren (inhoudelijk, qua tempo en qua bereidheid om reparatie als
+          reparatie te erkennen in plaats van als meerwerk) geeft je meteen het antwoord op voorwaarde 2.</p>
+      </div>
+
+      <span class="page-num">20</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 14: ROADMAP NAAR LANCERING                -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="ch7">
+      <span class="section-label">Hoofdstuk 8</span>
+      <h2 class="section-title">Wat er voor lancering moet gebeuren</h2>
+
+      <p>Zes gerichte herstelpunten brengen ORganized van de huidige staat naar een staat waarin je kunt lanceren. De
+        ureninschattingen in dit hoofdstuk zijn <strong>van ons</strong>, niet van FrisBEE. Ze zijn bedoeld als
+        richtlijn waarmee je kunt herkennen of een offerte van FrisBEE in de juiste orde van grootte ligt, of dat er
+        sprake is van onredelijk meerwerk.</p>
+
+      <div class="roadmap-step">
+        <div class="roadmap-num">1</div>
+        <div class="roadmap-content">
+          <h4>Repareer &ldquo;Opslaan als concept&rdquo;</h4>
+          <p>Zorg dat deze knop doet wat de naam belooft: opslaan wat er staat, ook als het formulier nog niet af is.
+            Haal de strenge controle eraf (die hoort alleen bij &ldquo;Definitief versturen&rdquo;). Voeg daarnaast een
+            waarschuwing toe als een gebruiker de pagina probeert te verlaten met niet-opgeslagen wijzigingen, zodat een
+            misklik niet tot verlies van werk leidt.</p>
+          <span class="roadmap-hours">4 &ndash; 6 uur</span>
+        </div>
+      </div>
+
+      <div class="roadmap-step">
+        <div class="roadmap-num">2</div>
+        <div class="roadmap-content">
+          <h4>Mobiele weergave opnieuw opbouwen</h4>
+          <p>Zorg dat de dashboards voor bestuurder, voorzitter en OR-lid op een telefoon bruikbaar worden. Het
+            organisatie-dashboard werkt al netjes op mobiel, dus de kennis is in huis. Het is alleen niet doorgevoerd
+            naar de rest van het platform.</p>
+          <span class="roadmap-hours">4 &ndash; 6 uur</span>
+        </div>
+      </div>
+
+      <div class="roadmap-step">
+        <div class="roadmap-num">3</div>
+        <div class="roadmap-content">
+          <h4>Maak de heen-en-weer flexibel</h4>
+          <p>Haal de harde blokkades weg die maken dat een stap pas beschikbaar wordt als de vorige 100% af is. OR-leden
+            moeten tussendoor kunnen reageren, ook als het proces nog loopt. Voeg een duidelijke indicatie toe die laat
+            zien wie er nu aan zet is: de bestuurder, individuele OR-leden, of de voorzitter. &ldquo;Nog niet
+            beschikbaar&rdquo; moet verdwijnen.</p>
+          <span class="roadmap-hours">12 &ndash; 18 uur</span>
+        </div>
+      </div>
+
+      <span class="page-num">21</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 14: ROADMAP VERVOLG                       -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 8 &mdash; vervolg</span>
+
+      <div class="roadmap-step">
+        <div class="roadmap-num">4</div>
+        <div class="roadmap-content">
+          <h4>Schoon de reglementgenerator op</h4>
+          <p>Zorg dat de lege plekken in het uiteindelijke document correct worden ingevuld met de naam van de
+            organisatie, de zittingsduur en andere gegevens die je in de keuzelijst hebt ingevuld. Verwijder de resten
+            van &lsquo;Recreatheek&rsquo; en &lsquo;Animatheque&rsquo; uit de sjablonen.</p>
+          <span class="roadmap-hours">3 &ndash; 5 uur</span>
+        </div>
+      </div>
+
+      <div class="roadmap-step">
+        <div class="roadmap-num">5</div>
+        <div class="roadmap-content">
+          <h4>Kleine tekstfouten en vindbaarheid</h4>
+          <p>Corrigeer typefouten en half-Engelse teksten (&ldquo;Nee adviesaanvragen Gevonden&rdquo;, &ldquo;New
+            adviesaanvraag&rdquo;, &ldquo;Toon voilledig&rdquo;). Zorg dat de instemmingsaanvraag duidelijk vindbaar is
+            op het hoofddashboard, en voeg korte uitleg toe bij elke tegel zodat een nieuwe gebruiker meteen begrijpt
+            wat hij voor zich heeft.</p>
+          <span class="roadmap-hours">2 uur</span>
+        </div>
+      </div>
+
+      <div class="roadmap-step">
+        <div class="roadmap-num">6</div>
+        <div class="roadmap-content">
+          <h4>Reservering voor overige kinderziektes</h4>
+          <p>Onze test is uitgevoerd van buitenaf, als gebruiker, zonder toegang tot de broncode en zonder echte
+            productiedata. Dat betekent dat een aantal kleine fouten per definitie buiten beeld blijven: denk aan
+            specifieke combinaties van rollen, edge cases met lange teksten, of problemen die pas optreden bij echte
+            gebruikersdata. Het is eerlijk en realistisch om hier vooraf een reservering voor te maken, zodat FrisBEE
+            niet halverwege het herstelwerk ineens een nieuwe offerte hoeft te sturen als er iets bijkomt. Deze uren
+            zijn <em>geen vrijbrief</em>: ze worden alleen ingezet voor concrete, benoemde zaken.</p>
+          <span class="roadmap-hours">5 &ndash; 8 uur</span>
+        </div>
+      </div>
+
+      <span class="page-num">22</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 18: ROADMAP TOTALEN                        -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 8 &mdash; vervolg</span>
+
+      <h3 class="sub-title">Totalen en doorlooptijd</h3>
+      <p>Onderstaand het totaaloverzicht van de zes herstelpunten uit de vorige twee pagina&rsquo;s. Nogmaals: dit zijn
+        <strong>onze</strong> inschattingen, niet die van FrisBEE.</p>
+
+      <table class="financial-table" style="margin-top: 1rem;">
+        <thead>
+          <tr>
+            <th>Onderdeel</th>
+            <th>Minimaal</th>
+            <th>Maximaal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. &ldquo;Opslaan als concept&rdquo;</td>
+            <td>4 uur</td>
+            <td>6 uur</td>
+          </tr>
+          <tr>
+            <td>2. Mobiele weergave</td>
+            <td>4 uur</td>
+            <td>6 uur</td>
+          </tr>
+          <tr>
+            <td>3. Heen-en-weer flexibel maken</td>
+            <td>12 uur</td>
+            <td>18 uur</td>
+          </tr>
+          <tr>
+            <td>4. Reglementgenerator opschonen</td>
+            <td>3 uur</td>
+            <td>5 uur</td>
+          </tr>
+          <tr>
+            <td>5. Tekstfouten en vindbaarheid</td>
+            <td>2 uur</td>
+            <td>2 uur</td>
+          </tr>
+          <tr>
+            <td>6. Reservering voor kinderziektes</td>
+            <td>5 uur</td>
+            <td>8 uur</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Totaal</strong></td>
+            <td><strong>30 uur</strong></td>
+            <td><strong>45 uur</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 0.6rem; font-size: 0.9rem; color: var(--text-secondary);">Bij normale FrisBEE-capaciteit
+        komt dit neer op een doorlooptijd van ongeveer <strong>2 tot 3 weken</strong>, afhankelijk van hoe ze het
+        inplannen.</p>
+
+      <span class="page-num">23</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 15: VERVOLGSTAPPEN                        -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page" id="ch8">
+      <span class="section-label">Hoofdstuk 9</span>
+      <h2 class="section-title">Vervolgstappen &amp; samenwerking</h2>
+
+      <h3 class="sub-title">Wat wij je aanraden om als eerste te doen</h3>
+
+      <div class="finding-card finding-card--low">
+        <h4>Stap 1: het gesprek met FrisBEE voorbereiden</h4>
+        <p>Plan een gesprek met Elco Simon en loop hoofdstuk 5 (komt het overeen met de offerte?) regel voor regel door.
+          De kernvraag die op tafel moet: welke punten zijn reparatie (fouten in wat al geleverd had moeten worden) en
+          welke zijn echt nieuw werk? De niet-werkende conceptknop en de kapotte reglementgenerator vallen wat ons
+          betreft onder reparatie. Wij kunnen dit gesprek helpen voorbereiden en desgewenst als technisch klankbord mee
+          aan tafel, zodat je niet alleen tegenover een ontwikkelaar zit.</p>
+      </div>
+
+      <div class="finding-card finding-card--low">
+        <h4>Stap 2: kies een volgorde als het budget beperkt is</h4>
+        <p>De vijf herstelpunten uit hoofdstuk 8 staan op volgorde van impact. Als FrisBEE de uren niet in
+          &eacute;&eacute;n keer kan leveren, begin dan met punt 1 (conceptknop) en punt 4 (reglementgenerator). Die
+          twee zijn het snelst op te lossen en hebben de grootste invloed op gebruikersvertrouwen.</p>
+      </div>
+
+      <div class="finding-card finding-card--low">
+        <h4>Stap 3: test opnieuw, het liefst met echte gebruikers</h4>
+        <p>Na elke oplevering door FrisBEE: test opnieuw met echte scenario&rsquo;s. Laat een OR-voorzitter uit je eigen
+          netwerk het systeem uitproberen en kijk mee. Feedback van &eacute;&eacute;n echte gebruiker is waardevoller
+          dan welke technische beoordeling ook.</p>
+      </div>
+
+      <h3 class="sub-title">De lat waar je naartoe werkt: iBabs</h3>
+      <p>Je noemde zelf iBabs als inspiratiebron. Terecht. iBabs is een vergaderplatform voor besturen en raden en het
+        laat zien hoe software voor niet-technische mensen eruit hoort te zien: een strakke mobiele weergave, duidelijk
+        zichtbaar wie er aan zet is, en een werkwijze die geen handleiding vereist. ORganized hoeft geen kopie van iBabs
+        te worden (jouw domein en doelgroep zijn anders), maar iBabs is wel de meetlat waarlangs gebruikers jouw
+        platform onbewust zullen leggen. Een OR-voorzitter die iBabs kent en vervolgens ORganized opent, merkt het
+        verschil in afwerking direct. Dat is het niveau waar de komende maanden naartoe gewerkt moet worden.</p>
+
+      <span class="page-num">24</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 16: VERVOLGSTAPPEN (vervolg)              -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 9 &mdash; vervolg</span>
+
+      <h3 class="sub-title">Belangrijk vooraf: hoe wij met jouw budget omgaan</h3>
+      <p>Voordat we ook maar iets over uren en kosten zeggen, is dit wat we aan jou willen beloven over hoe we met je
+        budget omgaan. Niet als verkoopverhaal, maar als afspraak:</p>
+
+      <div class="highlight-box" style="font-size: 1.1rem; line-height: 1.6;">
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="padding: 0.3rem 0;"><strong>1. Jij bepaalt vooraf hoeveel uur we investeren.</strong> Zeg je
+            &ldquo;&eacute;&eacute;n uur&rdquo;, dan is het &eacute;&eacute;n uur. Niet twee, niet drie, en zeker niet
+            acht. Wij maken nooit uit onszelf m&eacute;&eacute;r uren dan met jou afgesproken.</li>
+          <li style="padding: 0.3rem 0;"><strong>2. Geen achteraf-rekeningen voor &ldquo;onvoorziene
+              tijd&rdquo;.</strong> Als tijdens het werk blijkt dat iets meer tijd kost dan gedacht, melden we dat
+            vooraf en vragen we jou expliciet om toestemming. Zonder jouw &ldquo;ja&rdquo; schrijven wij geen uur extra.
+          </li>
+          <li style="padding: 0.3rem 0;"><strong>3. Voordat er iets wordt afgesloten, gaan we eerst samen
+              zitten.</strong> Dat gesprek is kosteloos. Daar bespreken we wat voor jou op dit moment zinvol is, wat het
+            zou kosten, en wat jij er zelf in wilt investeren. Pas als je dan &ldquo;ja&rdquo; zegt, starten we met uren
+            maken.</li>
+          <li style="padding: 0.3rem 0;"><strong>4. Je kunt op elk moment stoppen.</strong> Geen doorlopende contracten,
+            geen opzegtermijnen, geen verborgen verplichtingen.</li>
+        </ul>
+      </div>
+
+      <p>Met andere woorden: jij zit aan het stuur, wij doen alleen wat jij van ons vraagt, en er komen geen
+        verrassingen op de factuur.</p>
+
+      <span class="page-num">25</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 26: KOSTENTABEL                            -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 9 &mdash; vervolg</span>
+
+      <h3 class="sub-title">Waar wij je mee kunnen helpen</h3>
+      <p>Zoals afgesproken is deze beoordeling kosteloos uitgevoerd. Voor eventueel vervolgwerk hanteren wij een
+        uurtarief van &euro;95 (exclusief btw). De onderstaande uren zijn <strong>indicaties</strong> om je een richting
+        te geven; pas na ons gesprek samen leggen we vast wat je daadwerkelijk van ons afneemt.</p>
+
+      <table class="financial-table">
+        <thead>
+          <tr>
+            <th>Activiteit</th>
+            <th>Indicatie uren</th>
+            <th>Indicatie kosten</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Voorbereiding en begeleiding van het gesprek met FrisBEE</td>
+            <td>2 tot 3 uur</td>
+            <td>&euro;190 tot &euro;285</td>
+          </tr>
+          <tr>
+            <td>Hertest na elke oplevering door FrisBEE (per ronde)</td>
+            <td>2 tot 3 uur</td>
+            <td>&euro;190 tot &euro;285</td>
+          </tr>
+          <tr>
+            <td>Schetsen van een verbeterde werkvolgorde (geen code, wel beeld)</td>
+            <td>4 tot 6 uur</td>
+            <td>&euro;380 tot &euro;570</td>
+          </tr>
+          <tr>
+            <td>Strategisch advies over route A vs. B en AI-mogelijkheden</td>
+            <td>2 tot 4 uur</td>
+            <td>&euro;190 tot &euro;380</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Dit zijn geen verplichtingen, maar losse bouwstenen die je naar behoefte kunt inzetten, of niet. Eén uur is
+        prima, nul uur is ook prima.</p>
+
+      <span class="page-num">26</span>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAGE 21: ROL + TOT SLOT                         -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="page">
+      <span class="section-label">Hoofdstuk 9 &mdash; vervolg</span>
+
+      <h3 class="sub-title">Onze rol: adviseur, geen vervanger</h3>
+      <p>Voor alle duidelijkheid: wij willen <strong>uitdrukkelijk geen vervanging van FrisBEE zijn</strong>. De
+        samenwerking met FrisBEE is en blijft van jou, en wij doen niets wat die samenwerking onnodig onder druk zet.
+        Wij zitten naast je, niet in de plaats van FrisBEE. Alleen als jij op termijn zelf zou besluiten dat je met een
+        andere partij verder wilt (om welke reden dan ook), willen we graag met je meedenken over hoe die stap er
+        technisch uit zou zien. Maar dat is jouw beslissing, niet een richting waar wij op aansturen.</p>
+
+      <div class="verdict-box">
+        <h4>Tot slot</h4>
+        <p>ORganized heeft alles in zich om de standaard te worden voor ondernemingsraden in Nederland. De markt is er
+          (12.000 OR&rsquo;s), de concurrentie is er niet, en je eigen kennis van het vakgebied is een echt voordeel.
+          Wat nu nodig is, is de discipline om niet te vroeg live te gaan, en de rust om de juiste keuze te maken over
+          de basis waarop je de komende jaren verder bouwt. Wij denken daar graag in mee, in de rol die jij ons geeft,
+          en niet verder dan dat.</p>
+      </div>
+
+      <span class="page-num">27</span>
+    </div>
+
+
+  </div><!-- end #pdf-content -->
+
+  <script src="js/pdf.js"></script>
 
 </body>
+
 </html>
