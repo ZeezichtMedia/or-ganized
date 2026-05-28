@@ -170,7 +170,6 @@ Ze verwacht NIET dat wij het platform herbouwen. Ze verwacht advies. Maar de deu
 | Bestand | Wat het is |
 |---|---|
 | `index.html` | Het klant-rapport (16 pagina's, Agensea-stijl, open in browser) |
-| `review_rapport.md` | Ruwe technische bevindingen van de browser-tests |
 | `briefing-browser-agent.md` | De opdracht die we aan de geautomatiseerde browser-tester gaven |
 | `BRIEFING-TEAM.md` | Dit document |
 | `MAILVERKEER.md` | Volledig mailverkeer met Loes |

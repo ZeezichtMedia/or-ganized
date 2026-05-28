@@ -73,6 +73,88 @@ Dit is de hoofdmail met alle inhoud. Samenvatting van wat ze stuurde:
 
 ---
 
-## Wat nog niet verstuurd is
+## Mail 4: Jorian naar Loes (15 april 2026)
 
-Het review-rapport (`index.html`) is klaar maar nog niet naar Loes gestuurd. Volgende stap is het rapport sturen met een begeleidende mail en een voorstel voor een vervolgafspraak.
+**Onderwerp:** terugkoppeling Project ORganized
+**Bijlage:** review-rapport (PDF)
+
+> Bedankt voor alle documentatie en de toegang. Ik heb het platform van buitenaf gebruikt zoals een echte gebruiker, de FrisBEE-offerte ernaast gelegd en je business plan doorgenomen. Resultaat als PDF bijgevoegd.
+>
+> Kort: het idee is sterk en de fundamenten staan er, maar in de huidige staat zijn er fouten waardoor ORganized nog niet klaar is voor betalende klanten. De zwaarste twee problemen vallen wat ons betreft onder reparatie (geen meerwerk, geen extra kosten richting FrisBEE). Samenvatting (p3-4) en hoofdstuk 5 ("Komt het overeen met de offerte?") zijn het eerste om te lezen voor het gesprek met FrisBEE.
+>
+> Deze eerste review is kosteloos; een vervolggesprek ook. Achterin het rapport staat de afspraak over budget: jij bepaalt vooraf hoeveel uur, geen achteraf-rekeningen.
+
+**Takeaways:**
+- Rapport verstuurd (de versie die overeenkomt met de huidige `index.html`)
+- Eerste review + vervolggesprek kosteloos
+- Verwijst Loes naar samenvatting + H5 voor het FrisBEE-gesprek
+
+---
+
+## Mail 5: Loes naar Jorian (15 april 2026)
+
+> Bedankt! Ik ga het met heel veel interesse lezen en kom er zeker bij je op terug.
+
+**Takeaways:**
+- Positieve ontvangst
+
+---
+
+## Mail 6: Jorian naar Loes (29 april 2026)
+
+> Hoe staat het ervoor? Heb je het rapport al kunnen lezen, en is er al iets bewogen richting FrisBEE? Mocht je willen sparren of iets willen laten verifiëren voor dat gesprek, dan denk ik graag mee. Geen haast.
+
+**Takeaways:**
+- Vriendelijke follow-up
+
+---
+
+## Mail 7: Loes naar Jorian (29 april 2026)
+
+> Heb het met veel interesse gelezen! Ik was in ons huis in Spanje maar ben eerder teruggekomen: mijn schoonmoeder is onverwacht overleden, morgen is de uitvaart. Kom volgende week terug als het rustiger is. Woensdag 6 mei heb ik om 10:00 een gesprek met Eveline over kantoorruimte; ik zou tussen 9-10 ook bij je langs kunnen komen.
+
+**Takeaways:**
+- Rapport gelezen, positief
+- Schoonmoeder overleden, uitvaart 30 april — privé zwaar
+- Wil afspreken wo 6 mei tussen 9-10 uur
+
+---
+
+## Mail 8: Jorian naar Loes (1 mei 2026)
+
+> Gecondoleerd met het verlies, sterkte. Woensdag 6 mei tussen 9 en 10 lukt; zullen we rond 9:15 afspreken?
+
+**Takeaways:**
+- Condoleance
+- Afspraak 6 mei 9:15 voorgesteld
+
+---
+
+## Mail 9: Loes naar Jorian (1 mei 2026)
+
+> De dienst was mooi. Woensdag 9:15 is prima, tot dan!
+
+**Takeaways:**
+- Afspraak 6 mei 9:15 bevestigd
+
+---
+
+## Mail 10: Loes naar Jorian (8 mei 2026)
+
+**Bijlagen:** FrisBEE-contract (PDF + niet-getekend Word-document)
+
+> Hierbij het contract dat ik met FrisBEE heb. Ik heb ook het (niet getekende) Word-document erbij gedaan, mocht je eea in AI willen analyseren. Ik app je even voor een nieuwe afspraak. De documenten zijn vertrouwelijk.
+
+**Takeaways:**
+- FrisBEE-contract ontvangen (vertrouwelijk) — Word-versie expliciet voor AI-analyse
+- Nieuwe afspraak volgt via WhatsApp
+
+---
+
+## Huidige status (per 28 mei 2026)
+
+- Review-rapport verstuurd op 15 april. De verstuurde PDF komt overeen met de huidige `index.html` (9 hoofdstukken).
+- De canonieke/verstuurde versie van het rapport is `index.html` (9 hoofdstukken). Een oudere, afwijkende 6-hoofdstukken `review_rapport.md` is op 28 mei 2026 verwijderd om verwarring te voorkomen.
+- Afspraak gepland op 6 mei (9:15), bevestigd op 1 mei.
+- FrisBEE-contract op 8 mei ontvangen (vertrouwelijk) voor mogelijke analyse — Word-versie beschikbaar.
+- Open: wachten op nieuwe afspraak die Loes via WhatsApp inplant.

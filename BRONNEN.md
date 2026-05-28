@@ -67,7 +67,6 @@ Overzicht van alle documenten en bronnen die we hebben ontvangen en gebruikt.
 | Bestand | Beschrijving |
 |---|---|
 | `index.html` | Klant-rapport, 16 pagina's in Agensea-stijl |
-| `review_rapport.md` | Ruwe technische bevindingen browser-tests |
 | `briefing-browser-agent.md` | Opdracht voor geautomatiseerde browser-tester |
 | `BRIEFING-TEAM.md` | Interne teambriefing (dit project) |
 | `MAILVERKEER.md` | Chronologisch mailverkeer met Loes |
